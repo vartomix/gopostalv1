@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion Clients - Go Postal</title>
+    <link rel="stylesheet" href="../css/admin-style.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <aside class="admin-sidebar">
+            <div class="admin-sidebar-header">
+                <img src="../logo.png" alt="Go Postal">
+                <h2>Go Postal</h2>
+                <p>Administration</p>
+            </div>
+            <nav>
+                <ul class="admin-menu">
+                    <li class="admin-menu-item">
+                        <a href="dashboard.html" class="admin-menu-link active">
+                            <span class="admin-menu-icon">📊</span>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="admin-menu-item">
+                        <a href="admin.html" class="admin-menu-link active">
+                            <span class="admin-menu-icon">📦</span>
+                            <span>Commandes</span>
+                        </a>
+                    </li>
+                    <li class="admin-menu-item">
+                        <a href="client.html" class="admin-menu-link active">
+                            <span class="admin-menu-icon">👥</span>
+                            <span>Clients</span>
+                        </a>
+                    </li>
+                    <li class="admin-menu-item">
+                        <a href="utillisateurs.html" class="admin-menu-link active">
+                            <span class="admin-menu-icon">🔐</span>
+                            <span>Utilisateurs</span>
+                        </a>
+                    </li>
+                    <li class="admin-menu-item">
+                        <a href="actualites.html" class="admin-menu-link active">
+                            <span class="admin-menu-icon">📰</span>
+                            <span>Actualités</span>
+                        </a>
+                    </li>
+                    <li class="admin-menu-item">
+                        <a href="../pages/info-trafic.html" class="admin-menu-link active">
+                            <span class="admin-menu-icon">🚦</span>
+                            <span>Info Trafic</span>
+                        </a>
+                    </li>
+                    <li class="admin-menu-item">
+                        <a href="../pages/info-stock.html" class="admin-menu-link active">
+                            <span class="admin-menu-icon">📊</span>
+                            <span>Info Stock</span>
+                        </a>
+                    </li>
+                    <li class="admin-menu-item">
+                        <a href="../pages/info-status.html" class="admin-menu-link active">
+                            <span class="admin-menu-icon">🏢</span>
+                            <span>Info Status</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="admin-main">
+            <div class="admin-topbar">
+                <div class="admin-topbar-title">
+                    <h1>Gestion des Clients</h1>
+                </div>
+                <div class="admin-topbar-actions">
+                    <div class="admin-user-info">
+                        <div class="admin-user-avatar">A</div>
+                        <span id="adminUserName">Administrateur</span>
+                    </div>
+                    <button class="admin-btn-logout" onclick="logout()">Déconnexion</button>
+                </div>
+            </div>
+
+            <div class="admin-content">
+                <div class="admin-card">
+                    <div class="admin-card-header">
+                        <h2>Actions</h2>
+                        <button class="admin-btn admin-btn-success" onclick="openCreateClientModal()">
+                            ➕ Nouveau Client
+                        </button>
+                    </div>
+                    <div class="admin-card-body">
+                        <div class="admin-filters">
+                            <div class="admin-search-box">
+                                <input type="text" id="searchClient" placeholder="Rechercher par nom, email..." onkeyup="filterClients()">
+                            </div>
+                            <div class="admin-filter-select">
+                                <select id="filterType" onchange="filterClients()">
+                                    <option value="">Tous les types</option>
+                                    <option value="particulier">Particulier</option>
+                                    <option value="professionnel">Professionnel</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="admin-card">
+                    <div class="admin-card-header">
+                        <h2>Liste des Clients</h2>
+                    </div>
+                    <div class="admin-card-body">
+                        <table class="admin-table" id="clientsTable">
+                            <thead>
+                                <tr>
+                                    <th>Nom</th>
+                                    <th>Email</th>
+                                    <th>Téléphone</th>
+                                    <th>Type</th>
+                                    <th>Date inscription</th>
+                                    <th>Commandes</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="clientsTableBody">
+                                <tr>
+                                    <td colspan="7" style="text-align: center; padding: 40px;">
+                                        <p>Aucun client trouvé</p>
+                                        <button class="admin-btn admin-btn-success" onclick="openCreateClientModal()" style="margin-top: 15px;">
+                                            Créer votre premier client
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal Client -->
+    <div class="admin-modal" id="clientModal">
+        <div class="admin-modal-content">
+            <div class="admin-modal-header">
+                <h2 id="modalTitle">Nouveau Client</h2>
+                <button class="admin-modal-close" onclick="closeClientModal()">&times;</button>
+            </div>
+            <form id="clientForm">
+                <input type="hidden" id="clientId">
+                
+                <div class="admin-form-grid">
+                    <div class="admin-form-group">
+                        <label for="clientName">Nom complet *</label>
+                        <input type="text" id="clientName" required>
+                    </div>
+                    <div class="admin-form-group">
+                        <label for="clientType">Type *</label>
+                        <select id="clientType" required>
+                            <option value="particulier">Particulier</option>
+                            <option value="professionnel">Professionnel</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="admin-form-grid">
+                    <div class="admin-form-group">
+                        <label for="clientEmail">Email *</label>
+                        <input type="email" id="clientEmail" required>
+                    </div>
+                    <div class="admin-form-group">
+                        <label for="clientPhone">Téléphone *</label>
+                        <input type="tel" id="clientPhone" required>
+                    </div>
+                </div>
+                <div class="admin-form-group">
+                    <label for="clientAddress">Adresse</label>
+                    <textarea id="clientAddress"></textarea>
+                </div>
+                <div class="admin-form-group" id="companyField" style="display: none;">
+                    <label for="clientCompany">Entreprise</label>
+                    <input type="text" id="clientCompany">
+                </div>
+
+                <div class="admin-form-actions">
+                    <button type="submit" class="admin-btn admin-btn-success">Enregistrer</button>
+                    <button type="button" class="admin-btn admin-btn-danger" onclick="closeClientModal()">Annuler</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="../js/admin.js"></script>
+    <script>
+        if (sessionStorage.getItem('isAdminLoggedIn') !== 'true') {
+            window.location.href = 'login.html';
+        }
+
+        let clients = JSON.parse(localStorage.getItem('goPostalClients')) || [];
+        loadClients();
+
+        // Afficher le champ entreprise si professionnel
+        document.getElementById('clientType').addEventListener('change', function() {
+            document.getElementById('companyField').style.display = 
+                this.value === 'professionnel' ? 'block' : 'none';
+        });
+
+        function loadClients(list = clients) {
+            const tbody = document.getElementById('clientsTableBody');
+            
+            if (list.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="7" style="text-align: center; padding: 40px;">
+                            <p>Aucun client trouvé</p>
+                            <button class="admin-btn admin-btn-success" onclick="openCreateClientModal()" style="margin-top: 15px;">
+                                Créer votre premier client
+                            </button>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = list.map(client => `
+                <tr>
+                    <td><strong>${client.name}</strong></td>
+                    <td>${client.email}</td>
+                    <td>${client.phone}</td>
+                    <td><span class="badge ${client.type === 'professionnel' ? 'badge-primary' : 'badge-info'}">${client.type}</span></td>
+                    <td>${formatDate(client.date)}</td>
+                    <td>${client.orders || 0}</td>
+                    <td>
+                        <div class="quick-actions">
+                            <button class="admin-btn admin-btn-warning admin-btn-sm" onclick="editClient('${client.id}')">✏️</button>
+                            <button class="admin-btn admin-btn-danger admin-btn-sm" onclick="deleteClient('${client.id}')">🗑️</button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function openCreateClientModal() {
+            document.getElementById('modalTitle').textContent = 'Nouveau Client';
+            document.getElementById('clientForm').reset();
+            document.getElementById('clientId').value = '';
+            document.getElementById('clientModal').classList.add('show');
+        }
+
+        function closeClientModal() {
+            document.getElementById('clientModal').classList.remove('show');
+        }
+
+        document.getElementById('clientForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const clientId = document.getElementById('clientId').value;
+            const clientData = {
+                id: clientId || 'CLI' + Date.now(),
+                date: new Date().toISOString(),
+                name: document.getElementById('clientName').value,
+                email: document.getElementById('clientEmail').value,
+                phone: document.getElementById('clientPhone').value,
+                address: document.getElementById('clientAddress').value,
+                type: document.getElementById('clientType').value,
+                company: document.getElementById('clientCompany').value,
+                orders: clientId ? clients.find(c => c.id === clientId).orders : 0
+            };
+
+            if (clientId) {
+                const index = clients.findIndex(c => c.id === clientId);
+                clients[index] = clientData;
+            } else {
+                clients.push(clientData);
+            }
+
+            localStorage.setItem('goPostalClients', JSON.stringify(clients));
+            loadClients();
+            closeClientModal();
+            alert(clientId ? 'Client modifié avec succès!' : 'Client créé avec succès!');
+        });
+
+        function editClient(id) {
+            const client = clients.find(c => c.id === id);
+            if (!client) return;
+
+            document.getElementById('modalTitle').textContent = 'Modifier le Client';
+            document.getElementById('clientId').value = client.id;
+            document.getElementById('clientName').value = client.name;
+            document.getElementById('clientEmail').value = client.email;
+            document.getElementById('clientPhone').value = client.phone;
+            document.getElementById('clientAddress').value = client.address;
+            document.getElementById('clientType').value = client.type;
+            document.getElementById('clientCompany').value = client.company || '';
+            
+            document.getElementById('companyField').style.display = 
+                client.type === 'professionnel' ? 'block' : 'none';
+
+            document.getElementById('clientModal').classList.add('show');
+        }
+
+        function deleteClient(id) {
+            if (confirm('Êtes-vous sûr de vouloir supprimer ce client ?')) {
+                clients = clients.filter(c => c.id !== id);
+                localStorage.setItem('goPostalClients', JSON.stringify(clients));
+                loadClients();
+                alert('Client supprimé avec succès!');
+            }
+        }
+
+        function filterClients() {
+            const searchValue = (document.getElementById('searchClient')?.value || '').trim().toLowerCase();
+            const typeValue = document.getElementById('filterType')?.value || '';
+
+            const filtered = clients.filter(client => {
+                if (typeValue && client.type !== typeValue) return false;
+
+                if (!searchValue) return true;
+
+                const name = (client.name || '').toLowerCase();
+                const email = (client.email || '').toLowerCase();
+                const phone = (client.phone || '').toLowerCase();
+                const company = (client.company || '').toLowerCase();
+
+                return (
+                    name.includes(searchValue) ||
+                    email.includes(searchValue) ||
+                    phone.includes(searchValue) ||
+                    company.includes(searchValue)
+                );
+            });
+
+            loadClients(filtered);
+        }
+
+        function formatDate(dateString) {
+            return new Date(dateString).toLocaleDateString('fr-FR');
+        }
+
+        function logout() {
+            sessionStorage.removeItem('isAdminLoggedIn');
+            sessionStorage.removeItem('adminEmail');
+            window.location.href = 'login.html';
+        }
+    </script>
+</body>
+</html>

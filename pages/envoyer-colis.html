@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Envoyer un Colis - Go Postal</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <div class="main-content">
+        <!-- Header -->
+        <header class="header-nav">
+            <div class="header-container">
+                <a href="../index.html" class="brand">
+                    <img src="../logo.png" alt="Logo Go Postal">
+                    <h1>GoPostal</h1>
+                </a>
+                <div class="search-bar">
+                    <input type="text" placeholder="Rechercher..." data-i18n-placeholder="header.search_placeholder">
+                </div>
+                <div class="header-utils">
+                    <button class="language-btn" id="langBtn">FR / NL</button>
+                    <button class="account-btn"><span data-i18n="header.my_account">👤 Mon Compte</span></button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Menu -->
+        <nav class="main-menu">
+            <div class="menu-container">
+                <div class="menu-item">
+                    <a href="envoyer-colis.html" class="menu-link" data-i18n="menu.send_package">Envoyer un colis</a>
+                </div>
+                <div class="menu-item">
+                    <a href="recevoir-colis.html" class="menu-link" data-i18n="menu.receive_package">Recevoir un colis</a>
+                    <div class="submenu">
+                        <div class="submenu-item"><a href="suivre-colis.html" data-i18n="menu.track_package">Suivre mon colis</a></div>
+                        <div class="submenu-item"><a href="aide.html" data-i18n="menu.need_help">Besoin d'aide ?</a></div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <a href="actualites.html" class="menu-link" data-i18n="menu.news">Actualité</a>
+                    <div class="submenu">
+                        <div class="submenu-item"><a href="info-trafic.html" data-i18n="menu.traffic_info">Info Trafic</a></div>
+                        <div class="submenu-item"><a href="info-stock.html" data-i18n="menu.stock_info">Info Stock</a></div>
+                        <div class="submenu-item"><a href="info-status.html" data-i18n="menu.company_status_info">Info Status Entreprise</a></div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <a href="devenir-client.html" class="menu-link" data-i18n="menu.become_client">Devenir Client</a>
+                </div>
+                <div class="menu-item">
+                    <a href="a-propos.html" class="menu-link" data-i18n="menu.about">À propos de Go Postal</a>
+                    <div class="submenu">
+                        <div class="submenu-item"><a href="a-propos.html" data-i18n="menu.about_know_us">Mieux nous connaître</a></div>
+                        <div class="submenu-item"><a href="histoire.html" data-i18n="menu.about_history">Histoire du groupe GLS</a></div>
+                        <div class="submenu-item"><a href="conformite.html" data-i18n="menu.about_compliance">Conformité</a></div>
+                        <div class="submenu-item"><a href="responsabilite.html" data-i18n="menu.about_responsibility">Responsabilité</a></div>
+                        <div class="submenu-item"><a href="certifications.html" data-i18n="menu.about_certifications">Certifications</a></div>
+                        <div class="submenu-item"><a href="climat-protect.html" data-i18n="menu.about_climat">Climat Protect</a></div>
+                        <div class="submenu-item"><a href="contact.html" data-i18n="menu.about_contact">Nous contacter</a></div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Contenu -->
+        <div class="content-wrapper">
+            <div class="page-title">
+                <h1 data-i18n="send.title">📦 Envoyer un Colis</h1>
+                <p data-i18n="send.subtitle">Préparez votre envoi en quelques clics</p>
+            </div>
+
+            <div class="form-container">
+                <h2 data-i18n="send.shipping_info">Informations d'expédition</h2>
+                <form id="sendPackageForm">
+                    <h3>Expéditeur</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="senderName">Nom complet *</label>
+                            <input type="text" id="senderName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="senderPhone">Téléphone *</label>
+                            <input type="tel" id="senderPhone" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="senderEmail">Email *</label>
+                        <input type="email" id="senderEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="senderAddress">Adresse complète *</label>
+                        <textarea id="senderAddress" required></textarea>
+                    </div>
+
+                    <h3>Destinataire</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="receiverName">Nom complet *</label>
+                            <input type="text" id="receiverName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="receiverPhone">Téléphone *</label>
+                            <input type="tel" id="receiverPhone" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="receiverEmail">Email</label>
+                        <input type="email" id="receiverEmail">
+                    </div>
+                    <div class="form-group">
+                        <label for="receiverAddress">Adresse complète *</label>
+                        <textarea id="receiverAddress" required></textarea>
+                    </div>
+
+                    <h3>Détails du colis</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="packageWeight">Poids (kg) *</label>
+                            <input type="number" id="packageWeight" min="0" step="0.1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="packageType">Type de service *</label>
+                            <select id="packageType" required>
+                                <option value="">Sélectionner...</option>
+                                <option value="express">Express 24h</option>
+                                <option value="standard">Standard 48-72h</option>
+                                <option value="international">International</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="packageContent">Contenu du colis *</label>
+                        <input type="text" id="packageContent" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="specialInstructions">Instructions spéciales</label>
+                        <textarea id="specialInstructions"></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Valider l'envoi</button>
+                </form>
+            </div>
+
+            <div class="content-section">
+                <h2>Nos tarifs</h2>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <h3>Express 24h</h3>
+                        <p><strong>À partir de 9,99€</strong></p>
+                        <p>Livraison garantie en 24h en France métropolitaine</p>
+                    </div>
+                    <div class="service-card">
+                        <h3>Standard</h3>
+                        <p><strong>À partir de 5,99€</strong></p>
+                        <p>Livraison en 48-72h en France</p>
+                    </div>
+                    <div class="service-card">
+                        <h3>International</h3>
+                        <p><strong>À partir de 19,99€</strong></p>
+                        <p>Vers plus de 200 pays</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Go Postal</h3>
+                    <p>Votre partenaire de confiance</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Liens rapides</h4>
+                    <ul>
+                        <li><a href="envoyer-colis.html">Envoyer un colis</a></li>
+                        <li><a href="suivre-colis.html">Suivre un colis</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>À propos</h4>
+                    <ul>
+                        <li><a href="a-propos.html">Qui sommes-nous</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Go Postal. Tous droits réservés.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

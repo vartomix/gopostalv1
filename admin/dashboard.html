@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin - Go Postal</title>
+    <link rel="stylesheet" href="../css/admin-style.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="admin-sidebar-header">
+                <img src="../logo.png" alt="Go Postal">
+                <h2>Go Postal</h2>
+                <p>Administration</p>
+            </div>
+            <nav>
+                <ul class="admin-menu">
+                    <li class="admin-menu-item">
+                        <a href="dashboard.html" class="admin-menu-link active">
+                            <span class="admin-menu-icon">📊</span>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="admin-menu-item">
+                        <a href="admin.html" class="admin-menu-link active">
+                            <span class="admin-menu-icon">📦</span>
+                            <span>Commandes</span>
+                        </a>
+                    </li>
+                    <li class="admin-menu-item">
+                        <a href="client.html" class="admin-menu-link active">
+                            <span class="admin-menu-icon">👥</span>
+                            <span>Clients</span>
+                        </a>
+                    </li>
+
+                    <li class="admin-menu-item">
+                        <a href="utillisateurs.html" class="admin-menu-link active">
+                            <span class="admin-menu-icon">🔐</span>
+                            <span>Utilisateurs</span>
+                        </a>
+                    </li>
+
+                    <li class="admin-menu-item">
+                        <a href="actualites.html" class="admin-menu-link active">
+                            <span class="admin-menu-icon">📰</span>
+                            <span>Actualités</span>
+                        </a>
+                    </li>
+                    <li class="admin-menu-item">
+                        <a href="../pages/info-trafic.html" class="admin-menu-link active">
+                            <span class="admin-menu-icon">🚦</span>
+                            <span>Info Trafic</span>
+                        </a>
+                    </li>
+                    <li class="admin-menu-item">
+                        <a href="../pages/info-stock.html" class="admin-menu-link active">
+                            <span class="admin-menu-icon">📊</span>
+                            <span>Info Stock</span>
+                        </a>
+                    </li>
+                    <li class="admin-menu-item">
+                        <a href="../pages/info-status.html" class="admin-menu-link active">
+                            <span class="admin-menu-icon">🏢</span>
+                            <span>Info Status</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <!-- Top Bar -->
+            <div class="admin-topbar">
+                <div class="admin-topbar-title">
+                    <h1>Tableau de Bord</h1>
+                </div>
+                <div class="admin-topbar-actions">
+                    <div class="admin-user-info">
+                        <div class="admin-user-avatar">A</div>
+                        <span id="adminUserName">Administrateur</span>
+                    </div>
+                    <button class="admin-btn-logout" onclick="logout()">Déconnexion</button>
+                </div>
+            </div>
+
+            <!-- Content -->
+            <div class="admin-content">
+                <!-- Stats Cards -->
+                <div class="admin-stats-grid">
+                    <div class="admin-stat-card">
+                        <div class="admin-stat-icon stat-icon-blue">📦</div>
+                        <div class="admin-stat-info">
+                            <h3 id="totalOrders">0</h3>
+                            <p>Commandes totales</p>
+                        </div>
+                    </div>
+                    <div class="admin-stat-card">
+                        <div class="admin-stat-icon stat-icon-green">👥</div>
+                        <div class="admin-stat-info">
+                            <h3 id="totalClients">0</h3>
+                            <p>Clients actifs</p>
+                        </div>
+                    </div>
+                    <div class="admin-stat-card">
+                        <div class="admin-stat-icon stat-icon-orange">🚚</div>
+                        <div class="admin-stat-info">
+                            <h3 id="pendingDeliveries">0</h3>
+                            <p>Livraisons en cours</p>
+                        </div>
+                    </div>
+                    <div class="admin-stat-card">
+                        <div class="admin-stat-icon stat-icon-purple">💰</div>
+                        <div class="admin-stat-info">
+                            <h3 id="totalRevenue">0 €</h3>
+                            <p>Revenu du mois</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Orders -->
+                <div class="admin-card">
+                    <div class="admin-card-header">
+                        <h2>Dernières Commandes</h2>
+                        <a href="admin.html" class="admin-btn admin-btn-info">Voir tout</a>
+                    </div>
+                    <div class="admin-card-body">
+                        <table class="admin-table" id="recentOrdersTable">
+                            <thead>
+                                <tr>
+                                    <th>N° Commande</th>
+                                    <th>Client</th>
+                                    <th>Date</th>
+                                    <th>Statut</th>
+                                    <th>Montant</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td colspan="6" style="text-align: center; padding: 40px;">
+                                        Aucune commande pour le moment
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="admin-card">
+                    <div class="admin-card-header">
+                        <h2>Statistiques Rapides</h2>
+                    </div>
+                    <div class="admin-card-body">
+                        <div class="admin-stats-grid">
+                            <div style="text-align: center; padding: 20px;">
+                                <h3 style="color: #667eea; font-size: 2em;" id="todayOrders">0</h3>
+                                <p>Commandes aujourd'hui</p>
+                            </div>
+                            <div style="text-align: center; padding: 20px;">
+                                <h3 style="color: #4caf50; font-size: 2em;" id="deliveredToday">0</h3>
+                                <p>Livrées aujourd'hui</p>
+                            </div>
+                            <div style="text-align: center; padding: 20px;">
+                                <h3 style="color: #ff9800; font-size: 2em;" id="newClients">0</h3>
+                                <p>Nouveaux clients ce mois</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/admin.js"></script>
+    <script>
+        // Vérifier l'authentification
+        if (sessionStorage.getItem('isAdminLoggedIn') !== 'true') {
+            window.location.href = 'login.html';
+        }
+
+        // Afficher l'email admin
+        const adminEmail = sessionStorage.getItem('adminEmail');
+        if (adminEmail) {
+            document.getElementById('adminUserName').textContent = adminEmail;
+        }
+
+        // Charger les statistiques
+        loadDashboardStats();
+
+        function loadDashboardStats() {
+            // Simuler le chargement des données
+            // Dans une vraie application, ces données viendraient d'une API
+            
+            // Exemple de données
+            document.getElementById('totalOrders').textContent = '0';
+            document.getElementById('totalClients').textContent = '0';
+            document.getElementById('pendingDeliveries').textContent = '0';
+            document.getElementById('totalRevenue').textContent = '0 €';
+            document.getElementById('todayOrders').textContent = '0';
+            document.getElementById('deliveredToday').textContent = '0';
+            document.getElementById('newClients').textContent = '0';
+        }
+
+        function logout() {
+            sessionStorage.removeItem('isAdminLoggedIn');
+            sessionStorage.removeItem('adminEmail');
+            window.location.href = 'login.html';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion Commandes - Go Postal</title>
+    <link rel="stylesheet" href="../css/admin-style.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="admin-sidebar-header">
+                <img src="../logo.png" alt="Go Postal">
+                <h2>Go Postal</h2>
+                <p>Administration</p>
+            </div>
+            <nav>
+                <ul class="admin-menu">
+                    <li class="admin-menu-item">
+                        <a href="dashboard.html" class="admin-menu-link active">
+                            <span class="admin-menu-icon">📊</span>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="admin-menu-item">
+                        <a href="admin.html" class="admin-menu-link active">
+                            <span class="admin-menu-icon">📦</span>
+                            <span>Commandes</span>
+                        </a>
+                    </li>
+                    <li class="admin-menu-item">
+                        <a href="client.html" class="admin-menu-link active">
+                            <span class="admin-menu-icon">👥</span>
+                            <span>Clients</span>
+                        </a>
+                    </li>
+                    <li class="admin-menu-item">
+                        <a href="actualites.html" class="admin-menu-link active">
+                            <span class="admin-menu-icon">📰</span>
+                            <span>Actualités</span>
+                        </a>
+                    </li>
+                    <li class="admin-menu-item">
+                        <a href="utillisateurs.html" class="admin-menu-link active">
+                            <span class="admin-menu-icon">🔐</span>
+                            <span>Utilisateurs</span>
+                        </a>
+                    </li>
+                    <li class="admin-menu-item">
+                        <a href="webhooks.html" class="admin-menu-link active">
+                            <span class="admin-menu-icon">📬</span>
+                            <span>Webhooks</span>
+                        </a>
+                    </li>
+                    <li class="admin-menu-item">
+                        <a href="../pages/info-trafic.html" class="admin-menu-link active">
+                            <span class="admin-menu-icon">🚦</span>
+                            <span>Info Trafic</span>
+                        </a>
+                    </li>
+                    <li class="admin-menu-item">
+                        <a href="../pages/info-stock.html" class="admin-menu-link active">
+                            <span class="admin-menu-icon">📊</span>
+                            <span>Info Stock</span>
+                        </a>
+                    </li>
+                    <li class="admin-menu-item">
+                        <a href="../pages/info-status.html" class="admin-menu-link active">
+                            <span class="admin-menu-icon">🏢</span>
+                            <span>Info Status</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <!-- Top Bar -->
+            <div class="admin-topbar">
+                <div class="admin-topbar-title">
+                    <h1>Gestion des Commandes</h1>
+                </div>
+                <div class="admin-topbar-actions">
+                    <div class="admin-user-info">
+                        <div class="admin-user-avatar">A</div>
+                        <span id="adminUserName">Administrateur</span>
+                    </div>
+                    <button class="admin-btn-logout" onclick="logout()">Déconnexion</button>
+                </div>
+            </div>
+
+            <!-- Content -->
+            <div class="admin-content">
+                <!-- Actions et filtres -->
+                <div class="admin-card">
+                    <div class="admin-card-header">
+                        <h2>Actions</h2>
+                        <button class="admin-btn admin-btn-success" onclick="openCreateOrderModal()">
+                            ➕ Nouvelle Commande
+                        </button>
+                    </div>
+                    <div class="admin-card-body">
+                        <div class="admin-filters">
+                            <div class="admin-search-box">
+                                <input type="text" id="searchOrder" placeholder="Rechercher par n° de commande, client..." onkeyup="filterOrders()">
+                            </div>
+                            <div class="admin-filter-select">
+                                <select id="filterStatus" onchange="filterOrders()">
+                                    <option value="">Tous les statuts</option>
+                                    <option value="picked_up">Pris en charge</option>
+                                    <option value="preparing">Préparation</option>
+                                    <option value="delivering">Livraison</option>
+                                    <option value="delivered">Livré</option>
+                                </select>
+                            </div>
+                            <div class="admin-filter-select">
+                                <select id="filterDate" onchange="filterOrders()">
+                                    <option value="">Toutes les dates</option>
+                                    <option value="today">Aujourd'hui</option>
+                                    <option value="week">Cette semaine</option>
+                                    <option value="month">Ce mois</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Table des commandes -->
+                <div class="admin-card">
+                    <div class="admin-card-header">
+                        <h2>Liste des Commandes</h2>
+                    </div>
+                    <div class="admin-card-body">
+                        <table class="admin-table" id="ordersTable">
+                            <thead>
+                                <tr>
+                                    <th>N° Commande</th>
+                                    <th>Client</th>
+                                    <th>Date</th>
+                                    <th>Expéditeur</th>
+                                    <th>Destinataire</th>
+                                    <th>Type Service</th>
+                                    <th>Statut</th>
+                                    <th>Montant</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ordersTableBody">
+                                <tr>
+                                    <td colspan="9" style="text-align: center; padding: 40px;">
+                                        <p>Aucune commande trouvée</p>
+                                        <button class="admin-btn admin-btn-success" onclick="openCreateOrderModal()" style="margin-top: 15px;">
+                                            Créer votre première commande
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal Créer/Éditer Commande -->
+    <div class="admin-modal" id="orderModal">
+        <div class="admin-modal-content">
+            <div class="admin-modal-header">
+                <h2 id="modalTitle">Nouvelle Commande</h2>
+                <button class="admin-modal-close" onclick="closeOrderModal()">&times;</button>
+            </div>
+            <form id="orderForm">
+                <input type="hidden" id="orderId">
+                
+                <h3 style="margin-bottom: 20px; color: #667eea;">Informations Expéditeur</h3>
+                <div class="admin-form-grid">
+                    <div class="admin-form-group">
+                        <label for="senderName">Nom complet *</label>
+                        <input type="text" id="senderName" required>
+                    </div>
+                    <div class="admin-form-group">
+                        <label for="senderPhone">Téléphone *</label>
+                        <input type="tel" id="senderPhone" required>
+                    </div>
+                </div>
+                <div class="admin-form-group">
+                    <label for="senderEmail">Email *</label>
+                    <input type="email" id="senderEmail" required>
+                </div>
+                <div class="admin-form-group">
+                    <label for="senderAddress">Adresse complète *</label>
+                    <textarea id="senderAddress" required></textarea>
+                </div>
+
+                <h3 style="margin: 30px 0 20px; color: #667eea;">Informations Destinataire</h3>
+                <div class="admin-form-grid">
+                    <div class="admin-form-group">
+                        <label for="receiverName">Nom complet *</label>
+                        <input type="text" id="receiverName" required>
+                    </div>
+                    <div class="admin-form-group">
+                        <label for="receiverPhone">Téléphone *</label>
+                        <input type="tel" id="receiverPhone" required>
+                    </div>
+                </div>
+                <div class="admin-form-group">
+                    <label for="receiverEmail">Email</label>
+                    <input type="email" id="receiverEmail">
+                </div>
+                <div class="admin-form-group">
+                    <label for="receiverAddress">Adresse complète *</label>
+                    <textarea id="receiverAddress" required></textarea>
+                </div>
+
+                <h3 style="margin: 30px 0 20px; color: #667eea;">Détails du Colis</h3>
+                <div class="admin-form-grid">
+                    <div class="admin-form-group">
+                        <label for="packageWeight">Poids (kg) *</label>
+                        <input type="number" id="packageWeight" min="0" step="0.1" required>
+                    </div>
+                    <div class="admin-form-group">
+                        <label for="serviceType">Type de service *</label>
+                        <select id="serviceType" required>
+                            <option value="">Sélectionner...</option>
+                            <option value="express">Express 24h</option>
+                            <option value="standard">Standard 48-72h</option>
+                            <option value="international">International</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="admin-form-group">
+                    <label for="packageContent">Contenu du colis *</label>
+                    <input type="text" id="packageContent" required>
+                </div>
+                <div class="admin-form-group">
+                    <label for="orderStatus">Statut *</label>
+                    <select id="orderStatus" required>
+                        <option value="picked_up">Pris en charge</option>
+                        <option value="preparing">Préparation</option>
+                        <option value="delivering">Livraison</option>
+                        <option value="delivered">Livré</option>
+                    </select>
+                </div>
+                <div class="admin-form-group">
+                    <label for="orderPrice">Prix (€) *</label>
+                    <input type="number" id="orderPrice" min="0" step="0.01" required>
+                </div>
+
+                <div class="admin-form-actions">
+                    <button type="submit" class="admin-btn admin-btn-success">Enregistrer</button>
+                    <button type="button" class="admin-btn admin-btn-danger" onclick="closeOrderModal()">Annuler</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="../js/admin.js"></script>
+    <script>
+        // Vérifier l'authentification
+        if (sessionStorage.getItem('isAdminLoggedIn') !== 'true') {
+            window.location.href = 'login.html';
+        }
+
+        // Tableau pour stocker les commandes
+        let orders = JSON.parse(localStorage.getItem('goPostalOrders')) || [];
+
+        function normalizeStatus(status) {
+            if (!status) return 'picked_up';
+
+            const map = {
+                pending: 'picked_up',
+                processing: 'preparing',
+                shipping: 'delivering',
+            };
+
+            return map[status] || status;
+        }
+
+        // Migration légère des anciens statuts
+        orders = orders.map(o => ({
+            ...o,
+            status: normalizeStatus(o.status)
+        }));
+        localStorage.setItem('goPostalOrders', JSON.stringify(orders));
+
+        // Charger les commandes au démarrage
+        loadOrders();
+
+        function statusSelectHtml(order) {
+            const current = normalizeStatus(order.status);
+            return `
+                <select onchange="updateOrderStatus('${order.id}', this.value)" style="padding: 6px 10px; border-radius: 8px; border: 1px solid #ddd; font-weight: 700;">
+                    <option value="picked_up" ${current === 'picked_up' ? 'selected' : ''}>Pris en charge</option>
+                    <option value="preparing" ${current === 'preparing' ? 'selected' : ''}>Préparation</option>
+                    <option value="delivering" ${current === 'delivering' ? 'selected' : ''}>Livraison</option>
+                    <option value="delivered" ${current === 'delivered' ? 'selected' : ''}>Livré</option>
+                </select>
+            `;
+        }
+
+        function renderOrders(list) {
+            const tbody = document.getElementById('ordersTableBody');
+            if (!tbody) return;
+
+            if (!list || list.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="9" style="text-align: center; padding: 40px;">
+                            <p>Aucune commande trouvée</p>
+                            <button class="admin-btn admin-btn-success" onclick="openCreateOrderModal()" style="margin-top: 15px;">
+                                Créer une commande
+                            </button>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = list.map(order => `
+                <tr>
+                    <td><strong>${order.orderNumber}</strong></td>
+                    <td>${order.senderName}</td>
+                    <td>${formatDate(order.date)}</td>
+                    <td>${order.senderName}<br><small>${order.senderPhone}</small></td>
+                    <td>${order.receiverName}<br><small>${order.receiverPhone}</small></td>
+                    <td>${getServiceLabel(order.serviceType)}</td>
+                    <td>${statusSelectHtml(order)}</td>
+                    <td><strong>${order.price} €</strong></td>
+                    <td>
+                        <div class="quick-actions">
+                            <button class="admin-btn admin-btn-info admin-btn-sm" onclick="viewOrder('${order.id}')">👁️</button>
+                            <button class="admin-btn admin-btn-warning admin-btn-sm" onclick="editOrder('${order.id}')">✏️</button>
+                            <button class="admin-btn admin-btn-danger admin-btn-sm" onclick="deleteOrder('${order.id}')">🗑️</button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function loadOrders() {
+            renderOrders(orders);
+        }
+
+        function updateOrderStatus(orderId, newStatus) {
+            const idx = orders.findIndex(o => o.id === orderId);
+            if (idx === -1) return;
+
+            const oldStatus = orders[idx].status;
+            orders[idx].status = normalizeStatus(newStatus);
+            localStorage.setItem('goPostalOrders', JSON.stringify(orders));
+
+            // Envoyer un webhook à l'entreprise concernée
+            if (typeof sendWebhook === 'function' && orders[idx].companyId) {
+                sendWebhook(orders[idx].companyId, 'order_status_changed', {
+                    orderNumber: orders[idx].orderNumber,
+                    customerName: orders[idx].senderName,
+                    oldStatus,
+                    newStatus: normalizeStatus(newStatus)
+                });
+            }
+
+            filterOrders();
+        }
+
+        function openCreateOrderModal() {
+            document.getElementById('modalTitle').textContent = 'Nouvelle Commande';
+            document.getElementById('orderForm').reset();
+            document.getElementById('orderId').value = '';
+            document.getElementById('orderModal').classList.add('show');
+        }
+
+        function closeOrderModal() {
+            document.getElementById('orderModal').classList.remove('show');
+        }
+
+        document.getElementById('orderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const orderId = document.getElementById('orderId').value;
+            const orderData = {
+                id: orderId || 'ORD' + Date.now(),
+                orderNumber: orderId ? orders.find(o => o.id === orderId).orderNumber : 'GP' + Date.now(),
+                date: new Date().toISOString(),
+                senderName: document.getElementById('senderName').value,
+                senderPhone: document.getElementById('senderPhone').value,
+                senderEmail: document.getElementById('senderEmail').value,
+                senderAddress: document.getElementById('senderAddress').value,
+                receiverName: document.getElementById('receiverName').value,
+                receiverPhone: document.getElementById('receiverPhone').value,
+                receiverEmail: document.getElementById('receiverEmail').value,
+                receiverAddress: document.getElementById('receiverAddress').value,
+                packageWeight: document.getElementById('packageWeight').value,
+                serviceType: document.getElementById('serviceType').value,
+                packageContent: document.getElementById('packageContent').value,
+                status: normalizeStatus(document.getElementById('orderStatus').value),
+                price: document.getElementById('orderPrice').value
+            };
+
+            if (orderId) {
+                // Modifier
+                const index = orders.findIndex(o => o.id === orderId);
+                orders[index] = orderData;
+            } else {
+                // Créer
+                orders.push(orderData);
+            }
+
+            localStorage.setItem('goPostalOrders', JSON.stringify(orders));
+            loadOrders();
+            closeOrderModal();
+            alert(orderId ? 'Commande modifiée avec succès!' : 'Commande créée avec succès!');
+        });
+
+        function editOrder(id) {
+            const order = orders.find(o => o.id === id);
+            if (!order) return;
+
+            document.getElementById('modalTitle').textContent = 'Modifier la Commande';
+            document.getElementById('orderId').value = order.id;
+            document.getElementById('senderName').value = order.senderName;
+            document.getElementById('senderPhone').value = order.senderPhone;
+            document.getElementById('senderEmail').value = order.senderEmail;
+            document.getElementById('senderAddress').value = order.senderAddress;
+            document.getElementById('receiverName').value = order.receiverName;
+            document.getElementById('receiverPhone').value = order.receiverPhone;
+            document.getElementById('receiverEmail').value = order.receiverEmail;
+            document.getElementById('receiverAddress').value = order.receiverAddress;
+            document.getElementById('packageWeight').value = order.packageWeight;
+            document.getElementById('serviceType').value = order.serviceType;
+            document.getElementById('packageContent').value = order.packageContent;
+            document.getElementById('orderStatus').value = normalizeStatus(order.status);
+            document.getElementById('orderPrice').value = order.price;
+
+            document.getElementById('orderModal').classList.add('show');
+        }
+
+        function deleteOrder(id) {
+            if (confirm('Êtes-vous sûr de vouloir supprimer cette commande ?')) {
+                orders = orders.filter(o => o.id !== id);
+                localStorage.setItem('goPostalOrders', JSON.stringify(orders));
+                loadOrders();
+                alert('Commande supprimée avec succès!');
+            }
+        }
+
+        function viewOrder(id) {
+            const order = orders.find(o => o.id === id);
+            if (!order) return;
+            alert(`Détails de la commande:\n\nN°: ${order.orderNumber}\nExpéditeur: ${order.senderName}\nDestinataire: ${order.receiverName}\nStatut: ${getStatusLabel(order.status)}\nPrix: ${order.price}€`);
+        }
+
+        function filterOrders() {
+            const searchValue = (document.getElementById('searchOrder')?.value || '').trim().toLowerCase();
+            const statusValue = document.getElementById('filterStatus')?.value || '';
+            const dateValue = document.getElementById('filterDate')?.value || '';
+
+            const now = new Date();
+            const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+            const startOfWeek = new Date(startOfToday);
+            startOfWeek.setDate(startOfWeek.getDate() - ((startOfWeek.getDay() + 6) % 7));
+            const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
+
+            const filtered = orders.filter(order => {
+                const orderNumber = (order.orderNumber || '').toLowerCase();
+                const senderName = (order.senderName || '').toLowerCase();
+                const receiverName = (order.receiverName || '').toLowerCase();
+                const serviceType = (order.serviceType || '').toLowerCase();
+                const status = (normalizeStatus(order.status) || '').toLowerCase();
+                const price = String(order.price ?? '').toLowerCase();
+
+                if (searchValue) {
+                    const matchesSearch =
+                        orderNumber.includes(searchValue) ||
+                        senderName.includes(searchValue) ||
+                        receiverName.includes(searchValue) ||
+                        serviceType.includes(searchValue) ||
+                        status.includes(searchValue) ||
+                        price.includes(searchValue);
+                    if (!matchesSearch) return false;
+                }
+
+                if (statusValue && normalizeStatus(order.status) !== statusValue) return false;
+
+                if (dateValue) {
+                    const orderDate = new Date(order.date);
+                    if (dateValue === 'today' && orderDate < startOfToday) return false;
+                    if (dateValue === 'week' && orderDate < startOfWeek) return false;
+                    if (dateValue === 'month' && orderDate < startOfMonth) return false;
+                }
+
+                return true;
+            });
+
+            renderOrders(filtered);
+        }
+
+        function getServiceLabel(type) {
+            const labels = {
+                'express': 'Express 24h',
+                'standard': 'Standard',
+                'international': 'International'
+            };
+            return labels[type] || type;
+        }
+
+        function getStatusLabel(status) {
+            const labels = {
+                'picked_up': 'Pris en charge',
+                'preparing': 'Préparation',
+                'delivering': 'Livraison',
+                'delivered': 'Livré',
+            };
+            return labels[status] || status;
+        }
+
+        function getStatusBadge(status) {
+            const badges = {
+                'picked_up': 'badge-info',
+                'preparing': 'badge-warning',
+                'delivering': 'badge-primary',
+                'delivered': 'badge-success',
+                'pending': 'badge-info',
+                'processing': 'badge-warning',
+                'shipping': 'badge-primary'
+            };
+            return badges[status] || 'badge-info';
+        }
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('fr-FR');
+        }
+
+        function logout() {
+            sessionStorage.removeItem('isAdminLoggedIn');
+            sessionStorage.removeItem('adminEmail');
+            window.location.href = 'login.html';
+        }
+    </script>
+</body>
+</html>

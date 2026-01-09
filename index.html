@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Go Postal - Accueil</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Overlay de connexion -->
+    <div class="login-overlay" id="loginOverlay">
+        <div class="login-modal">
+            <div class="login-logo">
+                <img src="logo.png" alt="Logo Go Postal">
+                <h1 data-i18n="login.welcome_title">Bienvenue</h1>
+            </div>
+            
+            <p class="login-welcome" data-i18n="login.welcome_text">
+                Veuillez entrer votre identifiant et votre mot de passe pour accéder au site.
+            </p>
+            
+            <form class="login-form" id="loginForm">
+                <div class="form-group">
+                    <label for="username" data-i18n="login.username">Identifiant</label>
+                    <input 
+                        type="text" 
+                        id="username" 
+                        name="username" 
+                        required 
+                        placeholder="Identifiant"
+                    >
+                </div>
+                
+                <div class="form-group">
+                    <label for="password" data-i18n="login.password">Mot de passe</label>
+                    <input 
+                        type="password" 
+                        id="password" 
+                        name="password" 
+                        required 
+                        placeholder="••••••••"
+                    >
+                </div>
+                
+                <button type="submit" class="login-button" data-i18n="login.submit">Se connecter</button>
+                
+                <div class="error-message" id="errorMessage" data-i18n="login.error">
+                    Identifiant ou mot de passe incorrect
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Contenu principal -->
+    <div class="main-content blurred" id="mainContent">
+        <!-- Header avec navigation -->
+        <header class="header-nav">
+            <div class="header-container">
+                <a href="index.html" class="brand">
+                    <img src="logo.png" alt="Logo Go Postal">
+                    <h1>GoPostal</h1>
+                </a>
+
+                <div class="search-bar">
+                    <input type="text" placeholder="Rechercher..." data-i18n-placeholder="header.search_placeholder">
+                </div>
+
+                <div class="header-utils">
+                    <div class="language-selector">
+                        <button class="language-btn" id="langBtn">FR / NL</button>
+                    </div>
+                    <button class="account-btn">
+                        <span data-i18n="header.my_account">👤 Mon Compte</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Menu principal -->
+        <nav class="main-menu">
+            <div class="menu-container">
+                <div class="menu-item">
+                    <a href="pages/envoyer-colis.html" class="menu-link" data-i18n="menu.send_package">Envoyer un colis</a>
+                </div>
+
+                <div class="menu-item">
+                    <a href="pages/recevoir-colis.html" class="menu-link" data-i18n="menu.receive_package">Recevoir un colis</a>
+                    <div class="submenu">
+                        <div class="submenu-item">
+                            <a href="pages/suivre-colis.html" data-i18n="menu.track_package">Suivre mon colis</a>
+                        </div>
+                        <div class="submenu-item">
+                            <a href="pages/boutique.html" data-i18n="menu.order">Commander</a>
+                        </div>
+                        <div class="submenu-item">
+                            <a href="pages/aide.html" data-i18n="menu.need_help">Besoin d'aide ?</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <a href="pages/actualites.html" class="menu-link" data-i18n="menu.news">Actualité</a>
+                    <div class="submenu">
+                        <div class="submenu-item">
+                            <a href="pages/info-trafic.html" data-i18n="menu.traffic_info">Info Trafic</a>
+                        </div>
+                        <div class="submenu-item">
+                            <a href="pages/info-stock.html" data-i18n="menu.stock_info">Info Stock</a>
+                        </div>
+                        <div class="submenu-item">
+                            <a href="pages/info-status.html" data-i18n="menu.company_status_info">Info Status Entreprise</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <a href="pages/devenir-client.html" class="menu-link" data-i18n="menu.become_client">Devenir Client</a>
+                </div>
+
+                <div class="menu-item">
+                    <a href="pages/a-propos.html" class="menu-link" data-i18n="menu.about">À propos de Go Postal</a>
+                    <div class="submenu">
+                        <div class="submenu-item">
+                            <a href="pages/a-propos.html" data-i18n="menu.about_know_us">Mieux nous connaître</a>
+                        </div>
+                        <div class="submenu-item">
+                            <a href="pages/histoire.html" data-i18n="menu.about_history">Histoire du groupe GLS</a>
+                        </div>
+                        <div class="submenu-item">
+                            <a href="pages/conformite.html" data-i18n="menu.about_compliance">Conformité</a>
+                        </div>
+                        <div class="submenu-item">
+                            <a href="pages/responsabilite.html" data-i18n="menu.about_responsibility">Responsabilité</a>
+                        </div>
+                        <div class="submenu-item">
+                            <a href="pages/certifications.html" data-i18n="menu.about_certifications">Certifications</a>
+                        </div>
+                        <div class="submenu-item">
+                            <a href="pages/climat-protect.html" data-i18n="menu.about_climat">Climat Protect</a>
+                        </div>
+                        <div class="submenu-item">
+                            <a href="pages/contact.html" data-i18n="menu.about_contact">Nous contacter</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Contenu principal -->
+        <div class="content-wrapper">
+            <section class="hero-section">
+                <h2 data-i18n="home.hero_title">Bienvenue sur Go Postal</h2>
+                <p data-i18n="home.hero_subtitle">Votre partenaire de confiance pour tous vos besoins d'expédition et de livraison</p>
+            </section>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3 data-i18n="home.service_express_title">📦 Livraison Express</h3>
+                    <p data-i18n="home.service_express_desc">Livraison en 24h partout en France métropolitaine avec suivi en temps réel</p>
+                    <a href="pages/envoyer-colis.html" class="card-btn" data-i18n="home.learn_more">En savoir plus</a>
+                </div>
+                <div class="service-card">
+                    <h3 data-i18n="home.service_international_title">🌍 International</h3>
+                    <p data-i18n="home.service_international_desc">Expédition vers plus de 200 pays dans le monde entier</p>
+                    <a href="pages/envoyer-colis.html" class="card-btn" data-i18n="home.learn_more">En savoir plus</a>
+                </div>
+                <div class="service-card">
+                    <h3 data-i18n="home.service_pro_title">💼 Solutions Pro</h3>
+                    <p data-i18n="home.service_pro_desc">Services sur-mesure pour les entreprises et professionnels</p>
+                    <a href="pages/devenir-client.html" class="card-btn" data-i18n="home.become_client">Devenir client</a>
+                </div>
+            </div>
+
+            <section class="info-section">
+                <h2 data-i18n="home.why_title">Pourquoi choisir Go Postal ?</h2>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span class="info-icon">⚡</span>
+                        <h3 data-i18n="home.why_speed">Rapidité</h3>
+                        <p data-i18n="home.why_speed_desc">Livraison express en 24h</p>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-icon">🔒</span>
+                        <h3 data-i18n="home.why_security">Sécurité</h3>
+                        <p data-i18n="home.why_security_desc">Vos colis en toute sécurité</p>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-icon">📱</span>
+                        <h3 data-i18n="home.why_tracking">Suivi</h3>
+                        <p data-i18n="home.why_tracking_desc">Traçabilité en temps réel</p>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-icon">🌿</span>
+                        <h3 data-i18n="home.why_eco">Écologique</h3>
+                        <p data-i18n="home.why_eco_desc">Engagement environnemental</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Go Postal</h3>
+                    <p data-i18n="footer.tagline">Votre partenaire de confiance pour la livraison</p>
+                </div>
+                <div class="footer-section">
+                    <h4 data-i18n="footer.quick_links">Liens rapides</h4>
+                    <ul>
+                        <li><a href="pages/envoyer-colis.html" data-i18n="footer.send_package">Envoyer un colis</a></li>
+                        <li><a href="pages/suivre-colis.html" data-i18n="footer.track_package">Suivre un colis</a></li>
+                        <li><a href="pages/devenir-client.html" data-i18n="footer.become_client">Devenir client</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 data-i18n="footer.about">À propos</h4>
+                    <ul>
+                        <li><a href="pages/a-propos.html" data-i18n="footer.about_us">Qui sommes-nous</a></li>
+                        <li><a href="pages/contact.html" data-i18n="footer.contact">Contact</a></li>
+                        <li><a href="pages/conformite.html" data-i18n="footer.legal">Mentions légales</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Go Postal. Tous droits réservés.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const currentUser = JSON.parse(sessionStorage.getItem('currentUser'));
+        const accountBtn = document.querySelector('.account-btn');
+
+        if (currentUser && accountBtn) {
+            // Afficher le nom du compte
+            accountBtn.textContent = '👤 ' + (currentUser.name || 'Mon Compte');
+
+            // Conteneur relatif pour positionner le menu
+            const parent = accountBtn.parentElement || document.body;
+            if (getComputedStyle(parent).position === 'static') {
+                parent.style.position = 'relative';
+            }
+
+            // Créer le menu compte
+            const menu = document.createElement('div');
+            menu.className = 'account-menu';
+            menu.style.position = 'absolute';
+            menu.style.top = '100%';
+            menu.style.right = '0';
+            menu.style.background = '#fff';
+            menu.style.boxShadow = '0 8px 20px rgba(0,0,0,0.15)';
+            menu.style.borderRadius = '10px';
+            menu.style.padding = '10px';
+            menu.style.minWidth = '220px';
+            menu.style.display = 'none';
+            menu.style.zIndex = '1500';
+
+            function makeItem(label, href) {
+                const a = document.createElement('a');
+                a.textContent = label;
+                a.href = href;
+                a.style.display = 'block';
+                a.style.padding = '10px 12px';
+                a.style.borderRadius = '8px';
+                a.style.color = '#333';
+                a.style.textDecoration = 'none';
+                a.style.fontWeight = '600';
+                a.onmouseenter = () => { a.style.background = '#f5f7ff'; };
+                a.onmouseleave = () => { a.style.background = 'transparent'; };
+                return a;
+            }
+
+            const t = (window.goPostalT && typeof window.goPostalT === 'function') ? window.goPostalT : (k => k);
+            menu.appendChild(makeItem(t('account.order_history'), 'pages/suivre-colis.html'));
+            menu.appendChild(makeItem(t('account.help'), 'pages/aide.html'));
+
+            // Ajouter les liens spécifiques aux utilisateurs
+            if (currentUser.role === 'user') {
+                menu.appendChild(makeItem('⚙️ Webhook', 'pages/webhook-user.html'));
+            }
+
+            // Ajouter les liens spécifiques aux entreprises
+            if (currentUser.role === 'company') {
+                menu.appendChild(makeItem('📬 Messagerie', 'pages/messages.html'));
+                menu.appendChild(makeItem('🛍️ Ma Boutique', 'pages/boutique.html'));
+                menu.appendChild(makeItem('⚙️ Webhook', 'pages/webhook-settings.html'));
+            }
+
+            parent.appendChild(menu);
+
+            // Toggle du menu au clic
+            accountBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                menu.style.display = (menu.style.display === 'none' || menu.style.display === '') ? 'block' : 'none';
+            });
+
+            // Fermer au clic extérieur
+            document.addEventListener('click', function() {
+                menu.style.display = 'none';
+            });
+        }
+    });
+    </script>
+</body>
+</html>
+

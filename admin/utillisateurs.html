@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion Utilisateurs - Go Postal</title>
+    <link rel="stylesheet" href="../css/admin-style.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <aside class="admin-sidebar">
+            <div class="admin-sidebar-header">
+                <img src="../logo.png" alt="Go Postal">
+                <h2>Go Postal</h2>
+                <p>Administration</p>
+            </div>
+            <nav>
+                <ul class="admin-menu">
+                    <li class="admin-menu-item">
+                        <a href="dashboard.html" class="admin-menu-link active">
+                            <span class="admin-menu-icon">📊</span>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="admin-menu-item">
+                        <a href="admin.html" class="admin-menu-link active">
+                            <span class="admin-menu-icon">📦</span>
+                            <span>Commandes</span>
+                        </a>
+                    </li>
+                    <li class="admin-menu-item">
+                        <a href="client.html" class="admin-menu-link active">
+                            <span class="admin-menu-icon">👥</span>
+                            <span>Clients</span>
+                        </a>
+                    </li>
+
+                    <li class="admin-menu-item">
+                        <a href="utillisateurs.html" class="admin-menu-link active">
+                            <span class="admin-menu-icon">🔐</span>
+                            <span>Utilisateurs</span>
+                        </a>
+                    </li>
+
+                    <li class="admin-menu-item">
+                        <a href="actualites.html" class="admin-menu-link active">
+                            <span class="admin-menu-icon">📰</span>
+                            <span>Actualités</span>
+                        </a>
+                    </li>
+                    <li class="admin-menu-item">
+                        <a href="../pages/info-trafic.html" class="admin-menu-link active">
+                            <span class="admin-menu-icon">🚦</span>
+                            <span>Info Trafic</span>
+                        </a>
+                    </li>
+                    <li class="admin-menu-item">
+                        <a href="../pages/info-stock.html" class="admin-menu-link active">
+                            <span class="admin-menu-icon">📊</span>
+                            <span>Info Stock</span>
+                        </a>
+                    </li>
+                    <li class="admin-menu-item">
+                        <a href="../pages/info-status.html" class="admin-menu-link active">
+                            <span class="admin-menu-icon">🏢</span>
+                            <span>Info Status</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="admin-main">
+            <div class="admin-topbar">
+                <div class="admin-topbar-title">
+                    <h1>Gestion des Utilisateurs</h1>
+                </div>
+                <div class="admin-topbar-actions">
+                    <div class="admin-user-info">
+                        <div class="admin-user-avatar">A</div>
+                        <span id="adminUserName">Administrateur</span>
+                    </div>
+                    <button class="admin-btn-logout" onclick="logout()">Déconnexion</button>
+                </div>
+            </div>
+
+            <div class="admin-content">
+                <!-- Statistiques -->
+                <div class="admin-stats-grid">
+                    <div class="admin-stat-card">
+                        <div class="admin-stat-icon stat-icon-blue">👤</div>
+                        <div class="admin-stat-info">
+                            <h3 id="totalUsers">0</h3>
+                            <p>Utilisateurs totaux</p>
+                        </div>
+                    </div>
+                    <div class="admin-stat-card">
+                        <div class="admin-stat-icon stat-icon-green">✅</div>
+                        <div class="admin-stat-info">
+                            <h3 id="activeUsers">0</h3>
+                            <p>Comptes actifs</p>
+                        </div>
+                    </div>
+                    <div class="admin-stat-card">
+                        <div class="admin-stat-icon stat-icon-orange">⏸️</div>
+                        <div class="admin-stat-info">
+                            <h3 id="suspendedUsers">0</h3>
+                            <p>Comptes suspendus</p>
+                        </div>
+                    </div>
+                    <div class="admin-stat-card">
+                        <div class="admin-stat-icon stat-icon-purple">🔑</div>
+                        <div class="admin-stat-info">
+                            <h3 id="adminUsers">0</h3>
+                            <p>Administrateurs</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Actions -->
+                <div class="admin-card">
+                    <div class="admin-card-header">
+                        <h2>Actions</h2>
+                        <button class="admin-btn admin-btn-success" onclick="openCreateUserModal()">
+                            ➕ Nouvel Utilisateur
+                        </button>
+                    </div>
+                    <div class="admin-card-body">
+                        <div class="admin-filters">
+                            <div class="admin-search-box">
+                                <input type="text" id="searchUser" placeholder="Rechercher par nom, email..." onkeyup="filterUsers()">
+                            </div>
+                            <div class="admin-filter-select">
+                                <select id="filterRole" onchange="filterUsers()">
+                                    <option value="">Tous les rôles</option>
+                                    <option value="user">Utilisateur</option>
+                                    <option value="admin">Administrateur</option>
+                                </select>
+                            </div>
+                            <div class="admin-filter-select">
+                                <select id="filterStatus" onchange="filterUsers()">
+                                    <option value="">Tous les statuts</option>
+                                    <option value="active">Actif</option>
+                                    <option value="suspended">Suspendu</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Table -->
+                <div class="admin-card">
+                    <div class="admin-card-header">
+                        <h2>Liste des Utilisateurs</h2>
+                    </div>
+                    <div class="admin-card-body">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Nom</th>
+                                    <th>Email / Identifiant</th>
+                                    <th>Rôle</th>
+                                    <th>Statut</th>
+                                    <th>Date création</th>
+                                    <th>Dernière connexion</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usersTableBody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal Utilisateur -->
+    <div class="admin-modal" id="userModal">
+        <div class="admin-modal-content">
+            <div class="admin-modal-header">
+                <h2 id="modalTitle">Nouvel Utilisateur</h2>
+                <button class="admin-modal-close" onclick="closeUserModal()">&times;</button>
+            </div>
+            <form id="userForm">
+                <input type="hidden" id="userId">
+                
+                <div class="admin-form-group">
+                    <label for="userName">Nom complet *</label>
+                    <input type="text" id="userName" required>
+                </div>
+
+                <div class="admin-form-group">
+                    <label for="userEmail">Email / Identifiant *</label>
+                    <input type="text" id="userEmail" required>
+                </div>
+
+                <div class="admin-form-group">
+                    <label for="userPassword">Mot de passe *</label>
+                    <input type="password" id="userPassword" required>
+                    <small style="color: #999;">Minimum 6 caractères</small>
+                </div>
+
+                <div class="admin-form-group">
+                    <label for="userRole">Rôle *</label>
+                    <select id="userRole" required>
+                        <option value="user">Utilisateur (Accès site public)</option>
+                        <option value="admin">Administrateur (Accès panneau admin)</option>
+                    </select>
+                </div>
+
+                <div class="admin-form-group">
+                    <label for="userStatus">Statut *</label>
+                    <select id="userStatus" required>
+                        <option value="active">Actif</option>
+                        <option value="suspended">Suspendu</option>
+                    </select>
+                </div>
+
+                <div class="admin-form-actions">
+                    <button type="submit" class="admin-btn admin-btn-success">Enregistrer</button>
+                    <button type="button" class="admin-btn admin-btn-danger" onclick="closeUserModal()">Annuler</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="../js/admin.js"></script>
+    <script>
+        if (sessionStorage.getItem('isAdminLoggedIn') !== 'true') {
+            window.location.href = 'login.html';
+        }
+
+        // Comptes par défaut
+        const defaultUsers = [
+            {
+                id: 'DEFAULT_ADMIN',
+                name: 'Administrateur',
+                email: 'admin@gopostal.fr',
+                password: 'admin123',
+                role: 'admin',
+                status: 'active',
+                createdAt: '2025-01-01T00:00:00',
+                lastLogin: null
+            },
+            {
+                id: 'DEFAULT_USER1',
+                name: 'Jean Dupont',
+                email: 'jean.dupont@example.com',
+                password: 'user123',
+                role: 'user',
+                status: 'active',
+                createdAt: '2025-01-01T00:00:00',
+                lastLogin: null
+            },
+            {
+                id: 'DEFAULT_USER2',
+                name: 'Marie Martin',
+                email: 'marie.martin@example.com',
+                password: 'user123',
+                role: 'user',
+                status: 'active',
+                createdAt: '2025-01-01T00:00:00',
+                lastLogin: null
+            }
+        ];
+
+        // Initialiser les utilisateurs
+        function initUsers() {
+            let users = JSON.parse(localStorage.getItem('goPostalUsers'));
+            
+            if (!users || users.length === 0) {
+                localStorage.setItem('goPostalUsers', JSON.stringify(defaultUsers));
+                return defaultUsers;
+            }
+            
+            return users;
+        }
+
+        let users = initUsers();
+        loadUsers();
+        updateStats();
+
+        function loadUsers(list = users) {
+            const tbody = document.getElementById('usersTableBody');
+            
+            if (list.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="7" style="text-align: center; padding: 40px;">
+                            <p>Aucun utilisateur</p>
+                            <button class="admin-btn admin-btn-success" onclick="openCreateUserModal()" style="margin-top: 15px;">
+                                Créer le premier utilisateur
+                            </button>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = list.map(user => `
+                <tr>
+                    <td><strong>${user.name}</strong></td>
+                    <td>
+                        ${user.email}
+                        ${user.id.startsWith('DEFAULT_') ? '<br><span class="badge badge-info" style="font-size: 0.75em;">Compte par défaut</span>' : ''}
+                    </td>
+                    <td><span class="badge ${user.role === 'admin' ? 'badge-danger' : 'badge-primary'}">${user.role === 'admin' ? 'Admin' : 'Utilisateur'}</span></td>
+                    <td><span class="badge ${user.status === 'active' ? 'badge-success' : 'badge-warning'}">${user.status === 'active' ? 'Actif' : 'Suspendu'}</span></td>
+                    <td>${formatDate(user.createdAt)}</td>
+                    <td>${user.lastLogin ? formatDate(user.lastLogin) : 'Jamais'}</td>
+                    <td>
+                        <div class="quick-actions">
+                            <button class="admin-btn admin-btn-info admin-btn-sm" onclick="viewUser('${user.id}')" title="Voir">👁️</button>
+                            <button class="admin-btn admin-btn-warning admin-btn-sm" onclick="editUser('${user.id}')" title="Modifier">✏️</button>
+                            ${!user.id.startsWith('DEFAULT_') ? `<button class="admin-btn admin-btn-danger admin-btn-sm" onclick="deleteUser('${user.id}')" title="Supprimer">🗑️</button>` : ''}
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function updateStats() {
+            document.getElementById('totalUsers').textContent = users.length;
+            document.getElementById('activeUsers').textContent = users.filter(u => u.status === 'active').length;
+            document.getElementById('suspendedUsers').textContent = users.filter(u => u.status === 'suspended').length;
+            document.getElementById('adminUsers').textContent = users.filter(u => u.role === 'admin').length;
+        }
+
+        function openCreateUserModal() {
+            document.getElementById('modalTitle').textContent = 'Nouvel Utilisateur';
+            document.getElementById('userForm').reset();
+            document.getElementById('userId').value = '';
+            document.getElementById('userPassword').required = true;
+            document.getElementById('userModal').classList.add('show');
+        }
+
+        function closeUserModal() {
+            document.getElementById('userModal').classList.remove('show');
+        }
+
+        document.getElementById('userForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const userId = document.getElementById('userId').value;
+            const password = document.getElementById('userPassword').value;
+            
+            if (!userId && password.length < 6) {
+                alert('Le mot de passe doit contenir au moins 6 caractères');
+                return;
+            }
+
+            const userData = {
+                id: userId || 'USER' + Date.now(),
+                name: document.getElementById('userName').value,
+                email: document.getElementById('userEmail').value,
+                password: password || (userId ? users.find(u => u.id === userId).password : ''),
+                role: document.getElementById('userRole').value,
+                status: document.getElementById('userStatus').value,
+                createdAt: userId ? users.find(u => u.id === userId).createdAt : new Date().toISOString(),
+                lastLogin: userId ? users.find(u => u.id === userId).lastLogin : null
+            };
+
+            if (userId) {
+                const index = users.findIndex(u => u.id === userId);
+                users[index] = userData;
+            } else {
+                users.push(userData);
+            }
+
+            localStorage.setItem('goPostalUsers', JSON.stringify(users));
+            loadUsers();
+            updateStats();
+            closeUserModal();
+            alert(userId ? 'Utilisateur modifié avec succès!' : 'Utilisateur créé avec succès!');
+        });
+
+        function editUser(id) {
+            const user = users.find(u => u.id === id);
+            if (!user) return;
+
+            document.getElementById('modalTitle').textContent = 'Modifier l\'Utilisateur';
+            document.getElementById('userId').value = user.id;
+            document.getElementById('userName').value = user.name;
+            document.getElementById('userEmail').value = user.email;
+            document.getElementById('userPassword').value = '';
+            document.getElementById('userPassword').required = false;
+            document.getElementById('userPassword').placeholder = 'Laisser vide pour ne pas changer';
+            document.getElementById('userRole').value = user.role;
+            document.getElementById('userStatus').value = user.status;
+
+            document.getElementById('userModal').classList.add('show');
+        }
+
+        function deleteUser(id) {
+            if (confirm('Êtes-vous sûr de vouloir supprimer cet utilisateur ?')) {
+                users = users.filter(u => u.id !== id);
+                localStorage.setItem('goPostalUsers', JSON.stringify(users));
+                loadUsers();
+                updateStats();
+                alert('Utilisateur supprimé avec succès!');
+            }
+        }
+
+        function viewUser(id) {
+            const user = users.find(u => u.id === id);
+            if (!user) return;
+            
+            alert(`Informations utilisateur:\n\nNom: ${user.name}\nEmail: ${user.email}\nMot de passe: ${user.password}\nRôle: ${user.role}\nStatut: ${user.status}\nCréé le: ${formatDate(user.createdAt)}`);
+        }
+
+        function filterUsers() {
+            const searchValue = (document.getElementById('searchUser')?.value || '').trim().toLowerCase();
+            const roleValue = document.getElementById('filterRole')?.value || '';
+            const statusValue = document.getElementById('filterStatus')?.value || '';
+
+            const filtered = users.filter(user => {
+                if (roleValue && user.role !== roleValue) return false;
+                if (statusValue && user.status !== statusValue) return false;
+
+                if (!searchValue) return true;
+
+                const name = (user.name || '').toLowerCase();
+                const email = (user.email || '').toLowerCase();
+                return name.includes(searchValue) || email.includes(searchValue);
+            });
+
+            loadUsers(filtered);
+        }
+
+        function formatDate(dateString) {
+            return new Date(dateString).toLocaleDateString('fr-FR');
+        }
+
+        function logout() {
+            sessionStorage.removeItem('isAdminLoggedIn');
+            sessionStorage.removeItem('adminEmail');
+            window.location.href = 'login.html';
+        }
+    </script>
+</body>
+</html>

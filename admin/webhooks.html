@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Webhooks Entreprises - Go Postal Admin</title>
+    <link rel="stylesheet" href="../css/admin-style.css">
+    <style>
+        .webhook-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            margin-bottom: 20px;
+            border-left: 5px solid #667eea;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .webhook-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px rgba(102,126,234,0.15);
+        }
+
+        .webhook-card.type-order_created { border-left-color: #4caf50; }
+        .webhook-card.type-order_status_changed.status-picked_up { border-left-color: #2196f3; }
+        .webhook-card.type-order_status_changed.status-preparing { border-left-color: #ff9800; }
+        .webhook-card.type-order_status_changed.status-delivering { border-left-color: #9c27b0; }
+        .webhook-card.type-order_status_changed.status-delivered { border-left-color: #4caf50; }
+
+        .webhook-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+
+        .webhook-company {
+            font-weight: 800;
+            color: #333;
+            font-size: 1.1em;
+        }
+
+        .webhook-date {
+            font-size: 0.85em;
+            color: #999;
+        }
+
+        .webhook-type {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.8em;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .webhook-type.order_created {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .webhook-type.order_status_changed {
+            background: #e3f2fd;
+            color: #1565c0;
+        }
+
+        .webhook-body {
+            color: #555;
+            line-height: 1.5;
+        }
+
+        .webhook-body strong {
+            color: #333;
+        }
+
+        .order-items {
+            margin-top: 10px;
+            padding: 10px;
+            background: #f8f9ff;
+            border-radius: 6px;
+            font-size: 0.9em;
+        }
+
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 4px 0;
+            border-bottom: 1px solid #e7e8ff;
+        }
+
+        .order-item:last-child {
+            border-bottom: none;
+            padding-top: 6px;
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        .empty-webhooks {
+            text-align: center;
+            padding: 80px 20px;
+            color: #999;
+        }
+
+        .empty-webhooks-icon {
+            font-size: 5em;
+            margin-bottom: 20px;
+        }
+
+        .company-section {
+            margin-bottom: 40px;
+        }
+
+        .company-header {
+            background: white;
+            padding: 16px 24px;
+            border-radius: 10px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .company-title {
+            font-size: 1.3em;
+            font-weight: 800;
+            color: #667eea;
+        }
+
+        .company-clear {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .company-clear:hover {
+            background: #c0392b;
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="admin-sidebar-header">
+                <img src="../logo.png" alt="Go Postal">
+                <h2>Go Postal</h2>
+                <p>Administration</p>
+            </div>
+            <nav>
+                <ul class="admin-menu">
+                    <li class="admin-menu-item">
+                        <a href="dashboard.html" class="admin-menu-link">📊 Dashboard</a>
+                    </li>
+                    <li class="admin-menu-item">
+                        <a href="admin.html" class="admin-menu-link">📦 Commandes</a>
+                    </li>
+                    <li class="admin-menu-item">
+                        <a href="client.html" class="admin-menu-link">👥 Clients</a>
+                    </li>
+                    <li class="admin-menu-item">
+                        <a href="actualites.html" class="admin-menu-link">📰 Actualités</a>
+                    </li>
+                    <li class="admin-menu-item">
+                        <a href="utillisateurs.html" class="admin-menu-link">🔐 Utilisateurs</a>
+                    </li>
+                    <li class="admin-menu-item">
+                        <a href="webhooks.html" class="admin-menu-link active">📬 Webhooks</a>
+                    </li>
+                    <li class="admin-menu-item">
+                        <a href="../pages/info-trafic.html" class="admin-menu-link">🚦 Info Trafic</a>
+                    </li>
+                    <li class="admin-menu-item">
+                        <a href="../pages/info-stock.html" class="admin-menu-link">📊 Info Stock</a>
+                    </li>
+                    <li class="admin-menu-item">
+                        <a href="../pages/info-status.html" class="admin-menu-link">🏢 Info Status</a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <!-- Top Bar -->
+            <div class="admin-topbar">
+                <div class="admin-topbar-title">
+                    <h1>📬 Webhooks Entreprises</h1>
+                </div>
+                <div class="admin-topbar-actions">
+                    <div class="admin-user-info">
+                        <div class="admin-user-avatar">A</div>
+                        <span id="adminUserName">Administrateur</span>
+                    </div>
+                    <button class="admin-btn-logout" onclick="logout()">Déconnexion</button>
+                </div>
+            </div>
+
+            <!-- Content -->
+            <div class="admin-content">
+                <div class="admin-card">
+                    <div class="admin-card-header">
+                        <h2>Messages par entreprise</h2>
+                        <button class="admin-btn admin-btn-danger" onclick="clearAllWebhooks()">🗑️ Vider tout</button>
+                    </div>
+                    <div class="admin-card-body" id="webhooksContainer">
+                        <!-- Les webhooks seront chargés ici -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/admin.js"></script>
+    <script>
+        // Vérifier l'authentification
+        if (sessionStorage.getItem('isAdminLoggedIn') !== 'true') {
+            window.location.href = 'login.html';
+        }
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleString('fr-FR', {
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+
+        function getStatusLabel(status) {
+            const labels = {
+                picked_up: 'Pris en charge',
+                preparing: 'Préparation',
+                delivering: 'Livraison',
+                delivered: 'Livré'
+            };
+            return labels[status] || status;
+        }
+
+        function renderWebhooks() {
+            const container = document.getElementById('webhooksContainer');
+            const users = JSON.parse(localStorage.getItem('goPostalUsers')) || [];
+            const companies = users.filter(u => u.role === 'company');
+
+            if (companies.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-webhooks">
+                        <div class="empty-webhooks-icon">📬</div>
+                        <h3>Aucune entreprise</h3>
+                        <p>Aucune entreprise n'est encore enregistrée.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = '';
+
+            companies.forEach(company => {
+                const webhooks = JSON.parse(localStorage.getItem('goPostalWebhooks_' + company.id)) || [];
+
+                html += `
+                    <div class="company-section">
+                        <div class="company-header">
+                            <div class="company-title">${company.name}</div>
+                            ${webhooks.length > 0 ? `<button class="company-clear" onclick="clearCompanyWebhooks('${company.id}')">Vider (${webhooks.length})</button>` : ''}
+                        </div>
+                `;
+
+                if (webhooks.length === 0) {
+                    html += `
+                        <div class="empty-webhooks">
+                            <div class="empty-webhooks-icon">📬</div>
+                            <h3>Aucun message</h3>
+                            <p>Cette entreprise n'a reçu aucun webhook.</p>
+                        </div>
+                    `;
+                } else {
+                    // Tri par date décroissante
+                    const sorted = [...webhooks].sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+
+                    sorted.forEach(msg => {
+                        let body = '';
+                        let cardClass = `webhook-card type-${msg.type}`;
+
+                        if (msg.type === 'order_created') {
+                            const items = (msg.data.items || []).map(item => `
+                                <div class="order-item">
+                                    <span>${item.name} × ${item.quantity}</span>
+                                    <span>${(item.price * item.quantity).toFixed(2)} €</span>
+                                </div>
+                            `).join('');
+
+                            body = `
+                                <div class="webhook-body">
+                                    <strong>Nom du client :</strong> ${msg.data.customerName}<br>
+                                    <strong>Numéro de commande :</strong> ${msg.data.orderNumber}<br>
+                                    <div class="order-items">
+                                        <strong>Articles commandés :</strong><br>
+                                        ${items}
+                                        <div class="order-item">
+                                            <span>Total</span>
+                                            <span>${msg.data.total.toFixed(2)} €</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            `;
+                        } else if (msg.type === 'order_status_changed') {
+                            cardClass += ` status-${msg.data.newStatus}`;
+                            body = `
+                                <div class="webhook-body">
+                                    <strong>Nom du client :</strong> ${msg.data.customerName}<br>
+                                    <strong>Numéro de commande :</strong> ${msg.data.orderNumber}<br>
+                                    <strong>Nouveau statut :</strong> ${getStatusLabel(msg.data.newStatus)}
+                                </div>
+                            `;
+                        }
+
+                        html += `
+                            <div class="${cardClass}">
+                                <div class="webhook-header">
+                                    <div class="webhook-type">
+                                        ${msg.type === 'order_created' ? '🛒 Nouvelle commande' : '📦 Changement de statut'}
+                                    </div>
+                                    <div class="webhook-date">${formatDate(msg.timestamp)}</div>
+                                </div>
+                                ${body}
+                            </div>
+                        `;
+                    });
+                }
+
+                html += `</div>`;
+            });
+
+            container.innerHTML = html;
+        }
+
+        function clearCompanyWebhooks(companyId) {
+            if (confirm('Êtes-vous sûr de vouloir supprimer tous les webhooks de cette entreprise ?')) {
+                localStorage.removeItem('goPostalWebhooks_' + companyId);
+                renderWebhooks();
+            }
+        }
+
+        function clearAllWebhooks() {
+            if (confirm('Êtes-vous sûr de vouloir supprimer TOUS les webhooks de TOUTES les entreprises ?')) {
+                const users = JSON.parse(localStorage.getItem('goPostalUsers')) || [];
+                const companies = users.filter(u => u.role === 'company');
+                companies.forEach(c => localStorage.removeItem('goPostalWebhooks_' + c.id));
+                renderWebhooks();
+            }
+        }
+
+        function logout() {
+            sessionStorage.removeItem('isAdminLoggedIn');
+            sessionStorage.removeItem('adminEmail');
+            window.location.href = 'login.html';
+        }
+
+        // Auto-refresh toutes les 5 secondes
+        setInterval(renderWebhooks, 5000);
+
+        // Charger au démarrage
+        renderWebhooks();
+    </script>
+</body>
+</html>

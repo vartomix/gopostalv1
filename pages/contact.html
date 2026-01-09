@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nous Contacter - Go Postal</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <div class="main-content">
+        <header class="header-nav">
+            <div class="header-container">
+                <a href="../index.html" class="brand">
+                    <img src="../logo.png" alt="Logo Go Postal">
+                    <h1>GoPostal</h1>
+                </a>
+                <div class="search-bar">
+                    <input type="text" placeholder="Rechercher...">
+                </div>
+                <div class="header-utils">
+                    <button class="language-btn" id="langBtn">FR / NL</button>
+                    <button class="account-btn">👤 Mon Compte</button>
+                </div>
+            </div>
+        </header>
+
+        <nav class="main-menu">
+            <div class="menu-container">
+                <div class="menu-item"><a href="envoyer-colis.html" class="menu-link">Envoyer un colis</a></div>
+                <div class="menu-item">
+                    <a href="recevoir-colis.html" class="menu-link">Recevoir un colis</a>
+                    <div class="submenu">
+                        <div class="submenu-item"><a href="suivre-colis.html">Suivre mon colis</a></div>
+                        <div class="submenu-item"><a href="aide.html">Besoin d'aide ?</a></div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <a href="actualites.html" class="menu-link">Actualité</a>
+                    <div class="submenu">
+                        <div class="submenu-item"><a href="info-trafic.html">Info Trafic</a></div>
+                        <div class="submenu-item"><a href="info-stock.html">Info Stock</a></div>
+                        <div class="submenu-item"><a href="info-status.html">Info Status Entreprise</a></div>
+                    </div>
+                </div>
+                <div class="menu-item"><a href="devenir-client.html" class="menu-link">Devenir Client</a></div>
+                <div class="menu-item">
+                    <a href="a-propos.html" class="menu-link">À propos de Go Postal</a>
+                    <div class="submenu">
+                        <div class="submenu-item"><a href="a-propos.html">Mieux nous connaître</a></div>
+                        <div class="submenu-item"><a href="histoire.html">Histoire du groupe GLS</a></div>
+                        <div class="submenu-item"><a href="conformite.html">Conformité</a></div>
+                        <div class="submenu-item"><a href="responsabilite.html">Responsabilité</a></div>
+                        <div class="submenu-item"><a href="certifications.html">Certifications</a></div>
+                        <div class="submenu-item"><a href="climat-protect.html">Climat Protect</a></div>
+                        <div class="submenu-item"><a href="contact.html">Nous contacter</a></div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <div class="content-wrapper">
+            <div class="page-title">
+                <h1>📞 Nous Contacter</h1>
+                <p>Notre équipe est à votre écoute</p>
+            </div>
+
+            <div class="content-section">
+                <h2>Nos coordonnées</h2>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <h3>📍 Siège Social</h3>
+                        <p><strong>Go Postal France</strong></p>
+                        <p>123 Avenue de la Livraison</p>
+                        <p>75001 Paris, France</p>
+                    </div>
+                    <div class="service-card">
+                        <h3>📞 Téléphone</h3>
+                        <p><strong>Service Client</strong></p>
+                        <p>+33 1 23 45 67 89</p>
+                        <p>Lun-Ven: 8h-19h</p>
+                        <p>Sam: 9h-17h</p>
+                    </div>
+                    <div class="service-card">
+                        <h3>📧 Email</h3>
+                        <p><strong>Contact général</strong></p>
+                        <p>contact@gopostal.fr</p>
+                        <p><strong>Service client</strong></p>
+                        <p>support@gopostal.fr</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-container">
+                <h2>Formulaire de contact</h2>
+                <form id="contactForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">Prénom *</label>
+                            <input type="text" id="firstName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Nom *</label>
+                            <input type="text" id="lastName" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Téléphone</label>
+                            <input type="tel" id="phone">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Sujet *</label>
+                        <select id="subject" required>
+                            <option value="">Sélectionner...</option>
+                            <option value="info">Demande d'information</option>
+                            <option value="reclamation">Réclamation</option>
+                            <option value="suivi">Problème de suivi</option>
+                            <option value="partenariat">Partenariat</option>
+                            <option value="autre">Autre</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Votre message *</label>
+                        <textarea id="message" required rows="6"></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Envoyer le message</button>
+                </form>
+            </div>
+
+            <div class="content-section">
+                <h2>Horaires d'ouverture</h2>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <h3>Service Client</h3>
+                        <p>Lundi - Vendredi: 8h00 - 19h00</p>
+                        <p>Samedi: 9h00 - 17h00</p>
+                        <p>Dimanche: Fermé</p>
+                    </div>
+                    <div class="info-item">
+                        <h3>Agences</h3>
+                        <p>Lundi - Vendredi: 9h00 - 18h00</p>
+                        <p>Samedi: 9h00 - 13h00</p>
+                        <p>Dimanche: Fermé</p>
+                    </div>
+                    <div class="info-item">
+                        <h3>Urgences</h3>
+                        <p>Pour les colis urgents:</p>
+                        <p>+33 1 23 45 67 99</p>
+                        <p>24h/24 - 7j/7</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Go Postal</h3>
+                    <p>Votre partenaire de confiance</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Liens rapides</h4>
+                    <ul>
+                        <li><a href="envoyer-colis.html">Envoyer un colis</a></li>
+                        <li><a href="suivre-colis.html">Suivre un colis</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>À propos</h4>
+                    <ul>
+                        <li><a href="a-propos.html">Qui sommes-nous</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Go Postal. Tous droits réservés.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

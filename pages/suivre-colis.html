@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suivre mon Colis - Go Postal</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <div class="main-content">
+        <!-- Header -->
+        <header class="header-nav">
+            <div class="header-container">
+                <a href="../index.html" class="brand">
+                    <img src="../logo.png" alt="Logo Go Postal">
+                    <h1>GoPostal</h1>
+                </a>
+                <div class="search-bar">
+                    <input type="text" placeholder="Rechercher...">
+                </div>
+                <div class="header-utils">
+                    <button class="language-btn" id="langBtn">FR / NL</button>
+                    <button class="account-btn">👤 Mon Compte</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Menu -->
+        <nav class="main-menu">
+            <div class="menu-container">
+                <div class="menu-item">
+                    <a href="envoyer-colis.html" class="menu-link">Envoyer un colis</a>
+                </div>
+                <div class="menu-item">
+                    <a href="recevoir-colis.html" class="menu-link">Recevoir un colis</a>
+                    <div class="submenu">
+                        <div class="submenu-item"><a href="suivre-colis.html">Suivre mon colis</a></div>
+                        <div class="submenu-item"><a href="aide.html">Besoin d'aide ?</a></div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <a href="actualites.html" class="menu-link">Actualité</a>
+                    <div class="submenu">
+                        <div class="submenu-item"><a href="info-trafic.html">Info Trafic</a></div>
+                        <div class="submenu-item"><a href="info-stock.html">Info Stock</a></div>
+                        <div class="submenu-item"><a href="info-status.html">Info Status Entreprise</a></div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <a href="devenir-client.html" class="menu-link">Devenir Client</a>
+                </div>
+                <div class="menu-item">
+                    <a href="a-propos.html" class="menu-link">À propos de Go Postal</a>
+                    <div class="submenu">
+                        <div class="submenu-item"><a href="a-propos.html">Mieux nous connaître</a></div>
+                        <div class="submenu-item"><a href="histoire.html">Histoire du groupe GLS</a></div>
+                        <div class="submenu-item"><a href="conformite.html">Conformité</a></div>
+                        <div class="submenu-item"><a href="responsabilite.html">Responsabilité</a></div>
+                        <div class="submenu-item"><a href="certifications.html">Certifications</a></div>
+                        <div class="submenu-item"><a href="climat-protect.html">Climat Protect</a></div>
+                        <div class="submenu-item"><a href="contact.html">Nous contacter</a></div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Contenu -->
+        <div class="content-wrapper">
+            <div class="page-title">
+                <h1>📍 Suivre mon Colis</h1>
+                <p>Suivez votre envoi en temps réel</p>
+            </div>
+
+            <div class="form-container">
+                <h2>Entrez votre numéro de suivi</h2>
+                <form id="trackingForm">
+                    <div class="form-group">
+                        <label for="trackingNumber">Numéro de suivi *</label>
+                        <input type="text" id="trackingNumber" placeholder="Ex: GP123456789FR" required>
+                    </div>
+                    <button type="submit" class="submit-btn">Rechercher</button>
+                </form>
+            </div>
+
+            <div class="content-section" id="trackingResult" style="display: none;">
+                <h2>Statut de votre colis</h2>
+                <div class="tracking-info">
+                    <div class="tracking-header">
+                        <h3>Numéro: <span id="displayTrackingNumber"></span></h3>
+                        <p class="tracking-status">Statut: <strong id="packageStatus">-</strong></p>
+                    </div>
+                    
+                    <div class="tracking-timeline">
+                        <div class="timeline-item completed">
+                            <div class="timeline-marker"></div>
+                            <div class="timeline-content">
+                                <h4>Pris en charge</h4>
+                                <p>05/01/2025 - 10:30</p>
+                                <p>Depot</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item completed">
+                            <div class="timeline-marker"></div>
+                            <div class="timeline-content">
+                                <h4>Préparation</h4>
+                                <p>06/01/2025 - 08:15</p>
+                                <p>Centre de fournisseur</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item active">
+                            <div class="timeline-marker"></div>
+                            <div class="timeline-content">
+                                <h4>Livraison</h4>
+                                <p>07/01/2025 - 09:00</p>
+                                <p>Colis réceptionné en cours de livraison</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-marker"></div>
+                            <div class="timeline-content">
+                                <h4>Livré</h4>
+                                <p>Livraison prévue aujourd'hui</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-section">
+                <h2>Comment utiliser le suivi ?</h2>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span class="info-icon">📧</span>
+                        <h3>1. Trouvez votre numéro</h3>
+                        <p>Le numéro de suivi se trouve dans l'email de confirmation</p>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-icon">🔍</span>
+                        <h3>2. Entrez-le ci-dessus</h3>
+                        <p>Saisissez le numéro dans le champ de recherche</p>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-icon">📱</span>
+                        <h3>3. Suivez en temps réel</h3>
+                        <p>Consultez l'état de votre colis à tout moment</p>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-icon">✅</span>
+                        <h3>4. Recevez votre colis</h3>
+                        <p>Vous serez notifié lors de la livraison</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Go Postal</h3>
+                    <p>Votre partenaire de confiance</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Liens rapides</h4>
+                    <ul>
+                        <li><a href="envoyer-colis.html">Envoyer un colis</a></li>
+                        <li><a href="suivre-colis.html">Suivre un colis</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>À propos</h4>
+                    <ul>
+                        <li><a href="a-propos.html">Qui sommes-nous</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Go Postal. Tous droits réservés.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script>
+        // Script spécifique pour le suivi
+        let currentTrackingNumber = '';
+        let trackingAutoRefreshTimer = null;
+
+        function normalizeStatus(status) {
+            if (!status) return 'picked_up';
+
+            const map = {
+                pending: 'picked_up',
+                processing: 'preparing',
+                shipping: 'delivering',
+                delivered: 'delivered'
+            };
+
+            return map[status] || status;
+        }
+
+        function getStatusLabel(status) {
+            const labels = {
+                picked_up: 'Pris en charge',
+                preparing: 'Préparation',
+                delivering: 'Livraison',
+                delivered: 'Livré',
+                pending: 'Pris en charge',
+                processing: 'Préparation',
+                shipping: 'Livraison'
+            };
+
+            return labels[status] || status;
+        }
+
+        function getStatusStepIndex(status) {
+            const normalized = normalizeStatus(status);
+            const step = {
+                picked_up: 0,
+                preparing: 1,
+                delivering: 2,
+                delivered: 3
+            };
+
+            return step[normalized] ?? 0;
+        }
+
+        function updateTimeline(status) {
+            const items = document.querySelectorAll('.tracking-timeline .timeline-item');
+            if (!items || items.length < 4) return;
+
+            const currentIndex = getStatusStepIndex(status);
+
+            items.forEach((item, idx) => {
+                item.classList.remove('completed');
+                item.classList.remove('active');
+
+                if (idx < currentIndex) item.classList.add('completed');
+                else if (idx === currentIndex) item.classList.add('active');
+            });
+        }
+
+        function showTrackingResult(trackingNumber, options = {}) {
+            const tracking = (trackingNumber || '').trim();
+            if (!tracking) return;
+
+            currentTrackingNumber = tracking;
+
+            document.getElementById('displayTrackingNumber').textContent = tracking;
+
+            const orders = JSON.parse(localStorage.getItem('goPostalOrders')) || [];
+            const order = orders.find(o => String(o.orderNumber || '').trim() === tracking);
+
+            const trackingResult = document.getElementById('trackingResult');
+            trackingResult.style.display = 'block';
+
+            const statusEl = document.getElementById('packageStatus');
+
+            if (!order) {
+                statusEl.textContent = 'Numéro introuvable';
+                updateTimeline('picked_up');
+            } else {
+                const normalized = normalizeStatus(order.status);
+                statusEl.textContent = getStatusLabel(normalized);
+                updateTimeline(normalized);
+                
+                // Mettre à jour les dates et heures dans la timeline
+                updateTimelineDates(order);
+            }
+
+            if (options.scroll !== false) {
+                trackingResult.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function updateTimelineDates(order) {
+            const now = new Date();
+            const orderDate = order.date ? new Date(order.date) : now;
+            
+            // Seulement les statuts déjà atteints ont une date
+            const statusDates = {
+                picked_up: orderDate,
+                preparing: order.status === 'preparing' || order.status === 'delivering' || order.status === 'delivered' ? (order.status === 'preparing' ? now : orderDate) : null,
+                delivering: order.status === 'delivering' || order.status === 'delivered' ? (order.status === 'delivering' ? now : orderDate) : null,
+                delivered: order.status === 'delivered' ? now : null
+            };
+            
+            const timelineItems = document.querySelectorAll('.tracking-timeline .timeline-item');
+            const statuses = ['picked_up', 'preparing', 'delivering', 'delivered'];
+            
+            timelineItems.forEach((item, index) => {
+                const status = statuses[index];
+                const date = statusDates[status];
+                const dateP = item.querySelector('p');
+                
+                if (dateP) {
+                    if (date) {
+                        const dateStr = date.toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+                        const timeStr = date.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+                        dateP.textContent = `${dateStr} - ${timeStr}`;
+                    } else {
+                        // Si le statut n'est pas encore atteint, ne pas afficher de date
+                        dateP.textContent = '';
+                    }
+                }
+            });
+        }
+
+        function startAutoRefresh() {
+            if (trackingAutoRefreshTimer) return;
+
+            // 1) Auto-update quand l'admin change localStorage dans un autre onglet
+            window.addEventListener('storage', function(e) {
+                if (e && e.key === 'goPostalOrders' && currentTrackingNumber) {
+                    showTrackingResult(currentTrackingNumber, { scroll: false });
+                }
+            });
+
+            // 2) Fallback polling (certains cas ne déclenchent pas storage)
+            trackingAutoRefreshTimer = setInterval(() => {
+                if (!currentTrackingNumber) return;
+                showTrackingResult(currentTrackingNumber, { scroll: false });
+            }, 2000);
+        }
+
+        document.getElementById('trackingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const trackingNumber = document.getElementById('trackingNumber').value;
+            showTrackingResult(trackingNumber);
+            startAutoRefresh();
+        });
+
+        const last = sessionStorage.getItem('lastTrackingNumber');
+        if (last) {
+            const input = document.getElementById('trackingNumber');
+            if (input && !input.value) input.value = last;
+            showTrackingResult(last);
+            startAutoRefresh();
+        }
+    </script>
+    
+    <style>
+        .tracking-info {
+            background: #f8f9ff;
+            padding: 30px;
+            border-radius: 12px;
+        }
+        .tracking-header {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #667eea;
+        }
+        .tracking-status {
+            font-size: 1.2em;
+            margin-top: 10px;
+        }
+        .tracking-timeline {
+            position: relative;
+            padding-left: 40px;
+        }
+        .timeline-item {
+            position: relative;
+            padding-bottom: 30px;
+        }
+        .timeline-item:before {
+            content: '';
+            position: absolute;
+            left: -29px;
+            top: 10px;
+            bottom: -20px;
+            width: 2px;
+            background: #e0e0e0;
+        }
+        .timeline-item:last-child:before {
+            display: none;
+        }
+        .timeline-marker {
+            position: absolute;
+            left: -36px;
+            top: 0;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #e0e0e0;
+            border: 3px solid white;
+        }
+        .timeline-item.completed .timeline-marker {
+            background: #4caf50;
+        }
+        .timeline-item.active .timeline-marker {
+            background: #667eea;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+        .timeline-content h4 {
+            color: #333;
+            margin-bottom: 5px;
+        }
+        .timeline-content p {
+            color: #666;
+            font-size: 0.95em;
+        }
+    </style>
+</body>
+</html>

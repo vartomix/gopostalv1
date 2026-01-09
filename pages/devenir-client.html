@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Devenir Client - Go Postal</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <div class="main-content">
+        <!-- Header -->
+        <header class="header-nav">
+            <div class="header-container">
+                <a href="../index.html" class="brand">
+                    <img src="../logo.png" alt="Logo Go Postal">
+                    <h1>GoPostal</h1>
+                </a>
+                <div class="search-bar">
+                    <input type="text" placeholder="Rechercher...">
+                </div>
+                <div class="header-utils">
+                    <button class="language-btn" id="langBtn">FR / NL</button>
+                    <button class="account-btn">👤 Mon Compte</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Menu -->
+        <nav class="main-menu">
+            <div class="menu-container">
+                <div class="menu-item">
+                    <a href="envoyer-colis.html" class="menu-link">Envoyer un colis</a>
+                </div>
+                <div class="menu-item">
+                    <a href="recevoir-colis.html" class="menu-link">Recevoir un colis</a>
+                    <div class="submenu">
+                        <div class="submenu-item"><a href="suivre-colis.html">Suivre mon colis</a></div>
+                        <div class="submenu-item"><a href="aide.html">Besoin d'aide ?</a></div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <a href="actualites.html" class="menu-link">Actualité</a>
+                    <div class="submenu">
+                        <div class="submenu-item"><a href="info-trafic.html">Info Trafic</a></div>
+                        <div class="submenu-item"><a href="info-stock.html">Info Stock</a></div>
+                        <div class="submenu-item"><a href="info-status.html">Info Status Entreprise</a></div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <a href="devenir-client.html" class="menu-link">Devenir Client</a>
+                </div>
+                <div class="menu-item">
+                    <a href="a-propos.html" class="menu-link">À propos de Go Postal</a>
+                    <div class="submenu">
+                        <div class="submenu-item"><a href="a-propos.html">Mieux nous connaître</a></div>
+                        <div class="submenu-item"><a href="histoire.html">Histoire du groupe GLS</a></div>
+                        <div class="submenu-item"><a href="conformite.html">Conformité</a></div>
+                        <div class="submenu-item"><a href="responsabilite.html">Responsabilité</a></div>
+                        <div class="submenu-item"><a href="certifications.html">Certifications</a></div>
+                        <div class="submenu-item"><a href="climat-protect.html">Climat Protect</a></div>
+                        <div class="submenu-item"><a href="contact.html">Nous contacter</a></div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Contenu -->
+        <div class="content-wrapper">
+            <div class="page-title">
+                <h1>💼 Devenir Client Go Postal</h1>
+                <p>Rejoignez des milliers d'entreprises qui nous font confiance</p>
+            </div>
+
+            <div class="content-section">
+                <h2>Pourquoi choisir Go Postal pour votre entreprise ?</h2>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <h3>💰 Tarifs préférentiels</h3>
+                        <p>Bénéficiez de tarifs dégressifs selon votre volume d'envois</p>
+                    </div>
+                    <div class="service-card">
+                        <h3>📊 Tableau de bord dédié</h3>
+                        <p>Gérez tous vos envois depuis une interface unique</p>
+                    </div>
+                    <div class="service-card">
+                        <h3>🤝 Accompagnement personnalisé</h3>
+                        <p>Un conseiller dédié pour répondre à vos besoins</p>
+                    </div>
+                    <div class="service-card">
+                        <h3>📱 API d'intégration</h3>
+                        <p>Connectez Go Postal à vos systèmes existants</p>
+                    </div>
+                    <div class="service-card">
+                        <h3>📈 Facturation centralisée</h3>
+                        <p>Une seule facture mensuelle pour tous vos envois</p>
+                    </div>
+                    <div class="service-card">
+                        <h3>🚚 Solutions sur-mesure</h3>
+                        <p>Des services adaptés à votre secteur d'activité</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-container">
+                <h2>Formulaire de demande</h2>
+                <p>Remplissez ce formulaire et notre équipe vous contactera sous 48h</p>
+                
+                <form id="clientForm">
+                    <h3>Informations entreprise</h3>
+                    <div class="form-group">
+                        <label for="companyName">Nom de l'entreprise *</label>
+                        <input type="text" id="companyName" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="siret">Numéro SIRET *</label>
+                            <input type="text" id="siret" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="sector">Secteur d'activité *</label>
+                            <select id="sector" required>
+                                <option value="">Sélectionner...</option>
+                                <option value="ecommerce">E-commerce</option>
+                                <option value="retail">Commerce de détail</option>
+                                <option value="industrie">Industrie</option>
+                                <option value="services">Services</option>
+                                <option value="autre">Autre</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="companyAddress">Adresse du siège social *</label>
+                        <textarea id="companyAddress" required></textarea>
+                    </div>
+
+                    <h3>Contact principal</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="contactName">Nom et Prénom *</label>
+                            <input type="text" id="contactName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactFunction">Fonction *</label>
+                            <input type="text" id="contactFunction" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="contactEmail">Email *</label>
+                            <input type="email" id="contactEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactPhone">Téléphone *</label>
+                            <input type="tel" id="contactPhone" required>
+                        </div>
+                    </div>
+
+                    <h3>Vos besoins</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="monthlyVolume">Volume mensuel estimé *</label>
+                            <select id="monthlyVolume" required>
+                                <option value="">Sélectionner...</option>
+                                <option value="0-50">0 - 50 colis</option>
+                                <option value="50-200">50 - 200 colis</option>
+                                <option value="200-500">200 - 500 colis</option>
+                                <option value="500+">Plus de 500 colis</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="serviceType">Type de service souhaité *</label>
+                            <select id="serviceType" required>
+                                <option value="">Sélectionner...</option>
+                                <option value="national">National uniquement</option>
+                                <option value="international">International</option>
+                                <option value="both">National et International</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="specificNeeds">Besoins spécifiques</label>
+                        <textarea id="specificNeeds" placeholder="Décrivez vos besoins particuliers (livraison express, produits fragiles, etc.)"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" placeholder="Questions ou informations complémentaires"></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Envoyer ma demande</button>
+                </form>
+            </div>
+
+            <div class="content-section">
+                <h2>Nos formules</h2>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <h3>Starter</h3>
+                        <p><strong>0 - 50 colis/mois</strong></p>
+                        <ul style="text-align: left; margin-left: 20px;">
+                            <li>Tarifs préférentiels</li>
+                            <li>Tableau de bord</li>
+                            <li>Support email</li>
+                        </ul>
+                    </div>
+                    <div class="service-card">
+                        <h3>Business</h3>
+                        <p><strong>50 - 500 colis/mois</strong></p>
+                        <ul style="text-align: left; margin-left: 20px;">
+                            <li>Tarifs dégressifs</li>
+                            <li>Conseiller dédié</li>
+                            <li>API d'intégration</li>
+                            <li>Support prioritaire</li>
+                        </ul>
+                    </div>
+                    <div class="service-card">
+                        <h3>Enterprise</h3>
+                        <p><strong>+500 colis/mois</strong></p>
+                        <ul style="text-align: left; margin-left: 20px;">
+                            <li>Tarifs négociés</li>
+                            <li>Account manager</li>
+                            <li>Solutions sur-mesure</li>
+                            <li>Support 24/7</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Go Postal</h3>
+                    <p>Votre partenaire de confiance</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Liens rapides</h4>
+                    <ul>
+                        <li><a href="envoyer-colis.html">Envoyer un colis</a></li>
+                        <li><a href="suivre-colis.html">Suivre un colis</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>À propos</h4>
+                    <ul>
+                        <li><a href="a-propos.html">Qui sommes-nous</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Go Postal. Tous droits réservés.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

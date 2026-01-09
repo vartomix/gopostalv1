@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion Actualités - Go Postal</title>
+    <link rel="stylesheet" href="../css/admin-style.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <aside class="admin-sidebar">
+            <div class="admin-sidebar-header">
+                <img src="../logo.png" alt="Go Postal">
+                <h2>Go Postal</h2>
+                <p>Administration</p>
+            </div>
+            <nav>
+                <ul class="admin-menu">
+                    <li class="admin-menu-item"><a href="dashboard.html" class="admin-menu-link active"><span class="admin-menu-icon">📊</span><span>Dashboard</span></a></li>
+                    <li class="admin-menu-item"><a href="admin.html" class="admin-menu-link active"><span class="admin-menu-icon">📦</span><span>Commandes</span></a></li>
+                    <li class="admin-menu-item"><a href="client.html" class="admin-menu-link active"><span class="admin-menu-icon">👥</span><span>Clients</span></a></li>
+                    <li class="admin-menu-item"><a href="utillisateurs.html" class="admin-menu-link active"> <span class="admin-menu-icon">🔐</span><span>Utilisateurs</span></a></li>
+                    <li class="admin-menu-item"><a href="actualites.html" class="admin-menu-link active"><span class="admin-menu-icon">📰</span><span>Actualités</span></a></li>
+                    <li class="admin-menu-item"><a href="../pages/info-trafic.html" class="admin-menu-link active"><span class="admin-menu-icon">🚦</span><span>Info Trafic</span></a></li>
+                    <li class="admin-menu-item"><a href="../pages/info-stock.html" class="admin-menu-link active"><span class="admin-menu-icon">📊</span><span>Info Stock</span></a></li>
+                    <li class="admin-menu-item"><a href="../pages/info-status.html" class="admin-menu-link active"><span class="admin-menu-icon">🏢</span><span>Info Status</span></a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="admin-main">
+            <div class="admin-topbar">
+                <div class="admin-topbar-title"><h1>Gestion des Actualités</h1></div>
+                <div class="admin-topbar-actions">
+                    <div class="admin-user-info">
+                        <div class="admin-user-avatar">A</div>
+                        <span id="adminUserName">Administrateur</span>
+                    </div>
+                    <button class="admin-btn-logout" onclick="logout()">Déconnexion</button>
+                </div>
+            </div>
+
+            <div class="admin-content">
+                <div class="admin-card">
+                    <div class="admin-card-header">
+                        <h2>Actions</h2>
+                        <button class="admin-btn admin-btn-success" onclick="openCreateNewsModal()">➕ Nouvelle Actualité</button>
+                    </div>
+                </div>
+
+                <div class="admin-card">
+                    <div class="admin-card-header"><h2>Liste des Actualités</h2></div>
+                    <div class="admin-card-body">
+                        <table class="admin-table" id="newsTable">
+                            <thead>
+                                <tr>
+                                    <th>Titre</th>
+                                    <th>Date</th>
+                                    <th>Catégorie</th>
+                                    <th>Statut</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="newsTableBody">
+                                <tr>
+                                    <td colspan="5" style="text-align: center; padding: 40px;">
+                                        <p>Aucune actualité</p>
+                                        <button class="admin-btn admin-btn-success" onclick="openCreateNewsModal()" style="margin-top: 15px;">
+                                            Créer votre première actualité
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="admin-modal" id="newsModal">
+        <div class="admin-modal-content">
+            <div class="admin-modal-header">
+                <h2 id="modalTitle">Nouvelle Actualité</h2>
+                <button class="admin-modal-close" onclick="closeNewsModal()">&times;</button>
+            </div>
+            <form id="newsForm">
+                <input type="hidden" id="newsId">
+                <div class="admin-form-group">
+                    <label for="newsTitle">Titre *</label>
+                    <input type="text" id="newsTitle" required>
+                </div>
+                <div class="admin-form-group">
+                    <label for="newsCategory">Catégorie *</label>
+                    <select id="newsCategory" required>
+                        <option value="general">Générale</option>
+                        <option value="service">Service</option>
+                        <option value="environnement">Environnement</option>
+                    </select>
+                </div>
+                <div class="admin-form-group">
+                    <label for="newsContent">Contenu *</label>
+                    <textarea id="newsContent" required rows="6"></textarea>
+                </div>
+                <div class="admin-form-group">
+                    <label for="newsStatus">Statut *</label>
+                    <select id="newsStatus" required>
+                        <option value="draft">Brouillon</option>
+                        <option value="published">Publié</option>
+                    </select>
+                </div>
+                <div class="admin-form-actions">
+                    <button type="submit" class="admin-btn admin-btn-success">Enregistrer</button>
+                    <button type="button" class="admin-btn admin-btn-danger" onclick="closeNewsModal()">Annuler</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="../js/admin.js"></script>
+    <script>
+        if (sessionStorage.getItem('isAdminLoggedIn') !== 'true') {
+            window.location.href = 'login.html';
+        }
+
+        let news = JSON.parse(localStorage.getItem('goPostalNews')) || [];
+        loadNews();
+
+        function loadNews() {
+            const tbody = document.getElementById('newsTableBody');
+            
+            if (news.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; padding: 40px;"><p>Aucune actualité</p><button class="admin-btn admin-btn-success" onclick="openCreateNewsModal()" style="margin-top: 15px;">Créer votre première actualité</button></td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = news.map(item => `
+                <tr>
+                    <td><strong>${item.title}</strong></td>
+                    <td>${formatDate(item.date)}</td>
+                    <td><span class="badge badge-info">${item.category}</span></td>
+                    <td><span class="badge ${item.status === 'published' ? 'badge-success' : 'badge-warning'}">${item.status === 'published' ? 'Publié' : 'Brouillon'}</span></td>
+                    <td>
+                        <div class="quick-actions">
+                            <button class="admin-btn admin-btn-warning admin-btn-sm" onclick="editNews('${item.id}')">✏️</button>
+                            <button class="admin-btn admin-btn-danger admin-btn-sm" onclick="deleteNews('${item.id}')">🗑️</button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function openCreateNewsModal() {
+            document.getElementById('modalTitle').textContent = 'Nouvelle Actualité';
+            document.getElementById('newsForm').reset();
+            document.getElementById('newsId').value = '';
+            document.getElementById('newsModal').classList.add('show');
+        }
+
+        function closeNewsModal() {
+            document.getElementById('newsModal').classList.remove('show');
+        }
+
+        document.getElementById('newsForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const newsId = document.getElementById('newsId').value;
+            const newsData = {
+                id: newsId || 'NEWS' + Date.now(),
+                date: new Date().toISOString(),
+                title: document.getElementById('newsTitle').value,
+                category: document.getElementById('newsCategory').value,
+                content: document.getElementById('newsContent').value,
+                status: document.getElementById('newsStatus').value
+            };
+
+            if (newsId) {
+                const index = news.findIndex(n => n.id === newsId);
+                news[index] = newsData;
+            } else {
+                news.push(newsData);
+            }
+
+            localStorage.setItem('goPostalNews', JSON.stringify(news));
+            loadNews();
+            closeNewsModal();
+            alert(newsId ? 'Actualité modifiée!' : 'Actualité créée!');
+        });
+
+        function editNews(id) {
+            const item = news.find(n => n.id === id);
+            if (!item) return;
+
+            document.getElementById('modalTitle').textContent = 'Modifier l\'Actualité';
+            document.getElementById('newsId').value = item.id;
+            document.getElementById('newsTitle').value = item.title;
+            document.getElementById('newsCategory').value = item.category;
+            document.getElementById('newsContent').value = item.content;
+            document.getElementById('newsStatus').value = item.status;
+
+            document.getElementById('newsModal').classList.add('show');
+        }
+
+        function deleteNews(id) {
+            if (confirm('Supprimer cette actualité ?')) {
+                news = news.filter(n => n.id !== id);
+                localStorage.setItem('goPostalNews', JSON.stringify(news));
+                loadNews();
+                alert('Actualité supprimée!');
+            }
+        }
+
+        function formatDate(dateString) {
+            return new Date(dateString).toLocaleDateString('fr-FR');
+        }
+
+        function logout() {
+            sessionStorage.removeItem('isAdminLoggedIn');
+            sessionStorage.removeItem('adminEmail');
+            window.location.href = 'login.html';
+        }
+    </script>
+</body>
+</html>

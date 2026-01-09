@@ -1,0 +1,29 @@
+Voici ce que on doit finir sur site 
+
+
+
+sur le boutique.html les css sont pas présent , 
+
+Revoir tout le pannel admin 
+
+implanté des weeboock a chaque client pour qui recoit leur quantité prix total et autre dans leur channel dédier 
+
+
+
+
+
+Implanté un weeboock pour envoyé un colis , devenir client , nous contactez 
+
+
+
+ensuite la barre de recherche doit être fonctionnel si la personne vas dans sa boutique pour rechercher son article plus vite
+
+
+
+
+
+faire la traduition si la personne prend NL sa translate en neerlandais si il choisi francais c'est francais 
+
+
+
+et revoit également le tout même si je te l'ai pas dit comme sa on est clair sur cela , donc dis moi ce que il faut t'envoyé et je te l'envoie directement 
